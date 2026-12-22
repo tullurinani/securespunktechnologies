@@ -1,0 +1,1560 @@
+const published = {
+  "data": {
+    "entries": [
+      {
+        "kind": "Settings",
+        "slug": "brand",
+        "fields": {
+          "title": "Securespunk Technologies",
+          "body": "Securespunk Technologies is a Hyderabad-based IT consulting company specializing in identity security, SailPoint, Saviynt and enterprise software solutions.",
+          "legal": "Securespunk Technologies Private Limited",
+          "cin": "U72200TG2022PTC160786",
+          "location": "Chanda Nagar, Hyderabad, Telangana, India",
+          "email": "hr@securespunktechnologies.com",
+          "social": "https://in.linkedin.com/company/securespunk-technologies-pvt-ltd/",
+          "website": "https://securespunktechnologies.com/",
+          "phone": "",
+          "map": "",
+          "businessEmail": "",
+          "logo": "/logo.jpg",
+          "favicon": "/favicon.svg",
+          "copyright": "© {year} {legal}. All rights reserved. · CIN {cin}",
+          "mission": "",
+          "vision": "",
+          "primaryButtonLink": "/services",
+          "secondaryButtonLink": "/contact-us"
+        },
+        "id": "Settings-brand",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "home",
+        "fields": {
+          "title": "Securing Identities.\nEmpowering Enterprises.",
+          "body": "Securespunk Technologies specializes in Identity and Access Management (IAM), helping organizations manage digital identities, govern access and strengthen enterprise security through SailPoint, Saviynt and tailored technology solutions.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-home",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "about",
+        "fields": {
+          "title": "About Securespunk",
+          "body": "Securespunk Technologies Private Limited was established in March 2022 in Hyderabad, India, with a focus on technology consulting and enterprise IT services.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-about",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "services",
+        "fields": {
+          "title": "Identity security and technology services",
+          "body": "Start with access governance, implementation or ongoing operations. Our development teams also build software and connect applications.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-services",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "technologies",
+        "fields": {
+          "title": "Specialized Expertise in Enterprise Identity Platforms",
+          "body": "Our identity security practice focuses on three enterprise platforms that help organizations manage identities, govern access and address compliance requirements.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-technologies",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "industries",
+        "fields": {
+          "title": "Identity decisions across industries",
+          "body": "Explore scenarios that illustrate common access decisions. These examples are hypothetical.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-industries",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "careers",
+        "fields": {
+          "title": "Build Your Career in Identity Security",
+          "body": "Develop practical skills in identity governance, work with specialized teams and prepare for client engagements.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-careers",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "insights",
+        "fields": {
+          "title": "Identity security insights",
+          "body": "Practical guides to access decisions, identity platforms and careers in IAM.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-insights",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "contact-us",
+        "fields": {
+          "title": "Let’s Start a Conversation",
+          "body": "Whether you are looking for identity security expertise, technical professionals, software development services or career opportunities, our team would be happy to hear from you.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-contact-us",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "faq",
+        "fields": {
+          "title": "Frequently asked questions",
+          "body": "Explore the identity practice, recruitment and ways to work with us.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-faq",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "sitemap",
+        "fields": {
+          "title": "Website directory",
+          "body": "Browse services, technology practices and identity security articles.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-sitemap",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "privacy",
+        "fields": {
+          "title": "Privacy Policy",
+          "body": "Email links open a draft in your email app. We receive your contact details and message when you send the email and use them to respond to your enquiry.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-privacy",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "recruitment-privacy",
+        "fields": {
+          "title": "Recruitment Privacy Notice",
+          "body": "When you email an application, our recruitment team receives your contact details, message and any attachments for review. This website does not store applications.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-recruitment-privacy",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "cookies",
+        "fields": {
+          "title": "Cookie Policy",
+          "body": "This site remembers your display preference in this browser. No optional tracking cookies are installed.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-cookies",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "terms",
+        "fields": {
+          "title": "Terms of Use",
+          "body": "This material provides general information. Project scope, staffing, prices and schedules require separate agreement.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-terms",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "accessibility",
+        "fields": {
+          "title": "Accessibility",
+          "body": "Use Tab and Enter to navigate, Escape to dismiss menus and your reduced-motion setting to limit movement. Please report access barriers through Contact Us.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-accessibility",
+        "visible": true
+      },
+      {
+        "kind": "Page",
+        "slug": "core-team",
+        "fields": {
+          "title": "Core Team",
+          "body": "Our team brings together identity security consultants, software engineers and delivery leads at Securespunk Technologies.\n\nWe start by mapping who needs access to each system. Then we build and test the workflows that grant, review and remove that access.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Page-core-team",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "identity-access-management",
+        "fields": {
+          "title": "Identity and Access Management",
+          "body": "Control who can use applications and how access changes as people join, move or leave.",
+          "steps": [
+            "Identify reliable employee and contractor records.",
+            "Match existing accounts to people and flag uncertain matches.",
+            "Define what everyone receives and what needs approval.",
+            "Check that account changes reached each connected system."
+          ],
+          "example": "A new finance analyst receives email on day one. Access to financial reports requires separate approval.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-identity-access-management",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "identity-governance",
+        "fields": {
+          "title": "Identity Governance and Administration",
+          "body": "Establish who approves access, when permissions need review and how exceptions are documented.",
+          "steps": [
+            "Group permissions by business purpose and risk.",
+            "Assign an accountable owner to each entitlement.",
+            "Organize periodic reviews around readable access descriptions.",
+            "Track removal decisions through to completion."
+          ],
+          "example": "A reviewer identifies a former purchasing employee who still has payment authority. The owner requests removal and checks the result.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-identity-governance",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "iam-consulting",
+        "fields": {
+          "title": "IAM Consulting",
+          "body": "Plan an identity program around business risk, application ownership and the needs of users.",
+          "steps": [
+            "Interview HR, IT, security and application owners.",
+            "Trace the current request and departure processes.",
+            "Compare platform options and integration constraints.",
+            "Prioritize a first release with measurable acceptance criteria."
+          ],
+          "example": "A team chooses a high-volume directory and one finance application for a pilot before expanding the program.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-iam-consulting",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "iam-implementation",
+        "fields": {
+          "title": "IAM Implementation and Integration",
+          "body": "Connect identity platforms to business applications and automate approved changes.",
+          "steps": [
+            "Define authoritative fields, unique keys and ownership.",
+            "Design account matching and access rules.",
+            "Validate provisioning in a controlled environment.",
+            "Plan deployment, rollback and operational handover."
+          ],
+          "example": "An HR transfer changes a worker’s department. The identity platform recalculates access and flags any failed updates.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-iam-implementation",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "iam-support",
+        "fields": {
+          "title": "IAM Support and Maintenance",
+          "body": "Keep identity workflows reliable as connectors, policies and business needs change.",
+          "steps": [
+            "Establish the expected schedule for account updates.",
+            "Investigate mismatches and failed requests.",
+            "Test configuration changes against common lifecycle events.",
+            "Document recurring failures and recovery steps."
+          ],
+          "example": "An application changes an account attribute. Support identifies the affected mappings and checks that the corrected import reconciles.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-iam-support",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "workforce-solutions",
+        "fields": {
+          "title": "IAM Workforce Solutions",
+          "body": "Extend your team with specialized IAM professionals across SailPoint IdentityIQ, SailPoint ISC and Saviynt.",
+          "steps": [
+            "Describe your platform, project stage and deliverables.",
+            "Specify experience, start date, location and duration.",
+            "Discuss the technical capabilities needed alongside your existing team.",
+            "Agree on scope, onboarding and knowledge transfer."
+          ],
+          "example": "An enterprise preparing to onboard new applications needs engineers familiar with the platform and its existing delivery process.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-workforce-solutions",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "software-development",
+        "fields": {
+          "title": "Software Development",
+          "body": "Build custom applications and simplify business processes through software and integrations.",
+          "steps": [
+            "Document the process and user needs.",
+            "Agree on interfaces, access boundaries and data ownership.",
+            "Build and test the highest-priority workflow.",
+            "Review the result with users and plan maintenance."
+          ],
+          "example": "An internal application replaces email-based approvals with a structured request, a decision and an audit trail.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-software-development",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "web-development",
+        "fields": {
+          "title": "Web Development",
+          "body": "Design responsive websites and business applications for the people who use them.",
+          "steps": [
+            "Map tasks and organize page content.",
+            "Prototype layouts for phones and desktops.",
+            "Connect forms and agreed business systems.",
+            "Verify navigation, accessibility and form errors."
+          ],
+          "example": "A self-service portal gives employees a single place to request access and understand the approval process.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-web-development",
+        "visible": true
+      },
+      {
+        "kind": "Service",
+        "slug": "integration",
+        "fields": {
+          "title": "System Integration",
+          "body": "Connect applications so business information moves consistently between teams.",
+          "steps": [
+            "Identify the source of truth for each record.",
+            "Agree on identifiers and field mappings.",
+            "Design for retries, duplicates and incomplete data.",
+            "Reconcile results with the source system."
+          ],
+          "example": "An employee number links an HR record and a directory account even when an employee changes their name.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-integration",
+        "visible": true
+      },
+      {
+        "kind": "Technology",
+        "slug": "sailpoint-identityiq",
+        "fields": {
+          "title": "SailPoint IdentityIQ",
+          "body": "IdentityIQ (IIQ) helps enterprises govern access across connected applications, automate lifecycle changes and conduct access certifications.",
+          "short": "SailPoint IIQ",
+          "problem": "Application owners need to know which accounts belong to each employee before they can review permissions.",
+          "capabilities": [
+            "Application onboarding",
+            "Account aggregation and correlation",
+            "Access requests",
+            "Provisioning",
+            "Access certifications",
+            "Policy management"
+          ],
+          "implementation": "Start with an application inventory, agree on matching rules and pilot a manager review with a small group.",
+          "integration": "Map directory accounts and business application entitlements to authoritative employee identifiers.",
+          "example": "When an analyst changes departments, a reviewer can see the previous entitlements and decide which ones should be removed.",
+          "question": "What is an access certification?",
+          "answer": "An assigned reviewer checks whether a person still needs a specific account or permission and records the decision.",
+          "source": "https://documentation.sailpoint.com/identityiq_84/help/certification/access_certifications_overview.html",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Technology-sailpoint-identityiq",
+        "visible": true
+      },
+      {
+        "kind": "Technology",
+        "slug": "sailpoint-isc",
+        "fields": {
+          "title": "SailPoint Identity Security Cloud",
+          "body": "SailPoint ISC connects identity data from multiple sources and uses policies to govern access as employment changes.",
+          "short": "SailPoint ISC",
+          "problem": "Different systems can describe the same employee differently, delaying account creation and removal.",
+          "capabilities": [
+            "Source onboarding",
+            "Identity profiles",
+            "Transforms",
+            "Lifecycle states",
+            "Access profiles and roles",
+            "Certifications"
+          ],
+          "implementation": "Define how identity attributes are calculated, agree on lifecycle states and test access changes for each transition.",
+          "integration": "Review source schemas and account attributes, then check how connected systems handle changes to access profiles.",
+          "example": "An employee moves from pre-hire to active. The new lifecycle state can grant access profiles for applications needed on the first day.",
+          "question": "What determines a lifecycle state?",
+          "answer": "A calculated identity attribute can use employment status, start date or another agreed source attribute.",
+          "source": "https://documentation.sailpoint.com/saas/help/provisioning/lifecycle.html",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Technology-sailpoint-isc",
+        "visible": true
+      },
+      {
+        "kind": "Technology",
+        "slug": "saviynt",
+        "fields": {
+          "title": "Saviynt",
+          "body": "Saviynt supports identity governance, access requests and risk-aware access decisions across enterprise applications.",
+          "short": "Saviynt",
+          "problem": "A request may look reasonable on its own while creating a conflict with an existing permission.",
+          "capabilities": [
+            "Identity Warehouse",
+            "Security systems and endpoints",
+            "Access requests",
+            "Technical rules",
+            "Segregation of duties",
+            "Certification campaigns"
+          ],
+          "implementation": "Identify owners, model entitlements, define approval routes and test how conflicting requests should be handled.",
+          "integration": "Review connector availability, endpoint mappings and API requirements for each target application.",
+          "example": "A worker requests permission to approve payments. A policy check flags that the same worker already creates suppliers.",
+          "question": "Why model endpoints separately?",
+          "answer": "Each application can have distinct owners, account attributes and permissions. Separate mappings help preserve those differences.",
+          "source": "https://saviynt.com/",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Technology-saviynt",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "what-is-iam",
+        "fields": {
+          "title": "What Is Identity and Access Management?",
+          "category": "Foundations",
+          "body": "IAM connects a person to an identity, an account and the permissions that account can use.",
+          "example": "A new analyst signs in to a reporting tool. Authentication checks that the analyst is who they claim to be. Authorization determines which reports they can read.",
+          "action": "List one application, who can approve its use, and which event should end access. These three questions expose gaps between sign-in and access management.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-what-is-iam",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "identity-governance",
+        "fields": {
+          "title": "Understanding Identity Governance and Administration",
+          "category": "Governance",
+          "body": "Identity governance gives organizations a way to explain why someone has access and who is responsible for it.",
+          "example": "A directory might show that a user belongs to a group named FIN_042. A reviewer needs a business description, the owner and what the membership allows before making a decision.",
+          "action": "Choose a sensitive entitlement. Trace its request, approval, fulfilment and most recent review. Identify which evidence is difficult to find.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-identity-governance",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "iiq-vs-isc",
+        "fields": {
+          "title": "SailPoint IdentityIQ vs SailPoint Identity Security Cloud",
+          "category": "Platforms",
+          "body": "IdentityIQ and Identity Security Cloud address related governance needs through different operating models.",
+          "example": "With IdentityIQ, plan for the environment that hosts the software and its application integrations. With ISC, consider the cloud service, source connectivity and how identity profiles represent your workforce.",
+          "action": "Compare one real workflow across both approaches. Include source connectivity, custom logic, reporting, operational ownership and migration constraints.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-iiq-vs-isc",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "saviynt-governance",
+        "fields": {
+          "title": "Introduction to Saviynt Identity Governance",
+          "category": "Platforms",
+          "body": "Saviynt connects accounts, permissions and identity information to support access decisions.",
+          "example": "Consider a finance application where entry and approval are separate duties. A request to add approval rights should be evaluated against the permissions the requester already holds.",
+          "action": "Describe each permission in business language and identify its owner. Then walk through an ordinary request, a conflict and an exception.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-saviynt-governance",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "joiner-mover-leaver",
+        "fields": {
+          "title": "Understanding Joiner, Mover and Leaver Automation",
+          "category": "Operations",
+          "body": "Joining, changing jobs and leaving are events that should change access.",
+          "example": "A transfer from sales to finance often creates more risk than a new hire. Adding the finance role is only half the change. The remaining sales permissions also need a decision.",
+          "action": "Create a before-and-after access list for a transfer. Check effective dates, temporary overlap and proof of removal in the target system.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-joiner-mover-leaver",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "segregation-of-duties",
+        "fields": {
+          "title": "What Is Segregation of Duties?",
+          "category": "Governance",
+          "body": "Segregation of duties separates actions that would give one person excessive control over a process.",
+          "example": "Someone who creates a supplier and releases payments could complete both stages without independent review. The conflict can exist across two different applications.",
+          "action": "Map the business actions first. Identify the permissions that enable each action, then document who reviews exceptions and when those exceptions end.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-segregation-of-duties",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "access-certifications",
+        "fields": {
+          "title": "Why Enterprises Need Access Certifications",
+          "category": "Governance",
+          "body": "Access certifications ask responsible reviewers to confirm, change or remove existing permissions.",
+          "example": "A broad review full of technical codes can hide the important decisions. A focused campaign for privileged accounts can show the business owner, purpose and access history together.",
+          "action": "Define who handles missing responses. After the campaign, check that revoked permissions have actually disappeared from target systems.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-access-certifications",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "application-onboarding",
+        "fields": {
+          "title": "How Application Onboarding Works in IAM",
+          "category": "Operations",
+          "body": "Application onboarding makes accounts and access visible to an identity platform.",
+          "example": "A connector can import usernames before the organization knows which employee owns each account. Matching by name alone can confuse people with similar names.",
+          "action": "Agree on stable identifiers, ownership and exception handling. Compare import totals with the source before enabling write operations.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-application-onboarding",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "role-based-access",
+        "fields": {
+          "title": "Understanding Role-Based Access Control",
+          "category": "Foundations",
+          "body": "A role groups permissions around a responsibility that several people share.",
+          "example": "A reporting analyst may need read access to a dashboard. Permission to change a payment limit is a separate duty and should not be inherited simply because both belong to Finance.",
+          "action": "Start with one common task. Test the proposed role with a new hire, a transferred employee and someone who should be excluded.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-role-based-access",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "iam-pam-ciam",
+        "fields": {
+          "title": "IAM vs PAM vs CIAM",
+          "category": "Foundations",
+          "body": "Workforce IAM, privileged access management and customer identity solve different access problems.",
+          "example": "An employee needs workplace tools, an administrator needs controlled elevated privileges and a customer needs a usable sign-in and recovery process. Their risks and support needs differ.",
+          "action": "Identify the population, the resource and the consequence of misuse before choosing controls. Some journeys, such as support access, cross more than one area.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-iam-pam-ciam",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "ai-and-identity",
+        "fields": {
+          "title": "The Role of Artificial Intelligence in Identity Security",
+          "category": "Governance",
+          "body": "AI can help surface unusual permission patterns for a human reviewer.",
+          "example": "An engineer with permissions unlike those of their peers might be supporting a temporary migration. A statistical difference alone cannot determine whether access is justified.",
+          "action": "Ask what data informed the recommendation. Keep the decision with an accountable reviewer and record the business context and outcome.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-ai-and-identity",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "iam-career",
+        "fields": {
+          "title": "How to Start a Career in Identity and Access Management",
+          "category": "Careers",
+          "body": "A good first IAM exercise is explaining how an employee gets an account and why it is removed.",
+          "example": "Use fictional records to model a hire, transfer and departure. Write down the source attributes, matching key, permissions, approval decisions and expected target accounts.",
+          "action": "Practice explaining one failed account update to an application owner. Include what was expected, what actually happened and how to confirm recovery.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-iam-career",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "identity-lifecycle",
+        "fields": {
+          "title": "Understanding Identity Lifecycle Management",
+          "category": "Operations",
+          "body": "An identity can outlast a particular job, department or application account.",
+          "example": "A contractor returning as an employee might have a different identifier. Reusing the old account without review could restore permissions that no longer apply.",
+          "action": "Define rules for returners and changes in worker type. Test them separately from ordinary joiners and record how ambiguous matches are resolved.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-identity-lifecycle",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "governance-challenges",
+        "fields": {
+          "title": "Common Challenges in Enterprise Identity Governance",
+          "category": "Governance",
+          "body": "Incomplete ownership and inconsistent source data can undermine a governance program.",
+          "example": "A departed manager can leave approvals without a reviewer. An application account without a reliable identifier can disappear from a person’s access review.",
+          "action": "Track unowned permissions, unresolved account matches and pending removals separately. Assign each exception a responsible team and a review date.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-governance-challenges",
+        "visible": true
+      },
+      {
+        "kind": "Article",
+        "slug": "least-privilege",
+        "fields": {
+          "title": "The Importance of Least Privilege Access",
+          "category": "Foundations",
+          "body": "Least privilege means limiting access to the tasks and time period for which it is needed.",
+          "example": "A project team may need a temporary export permission to reconcile a migration. Permanent inclusion in a broad administrator group would outlast that purpose.",
+          "action": "Document the task, select the narrowest available permission, set an expiry and verify removal when work finishes.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": [],
+          "date": "",
+          "author": ""
+        },
+        "id": "Article-least-privilege",
+        "visible": true
+      },
+      {
+        "slug": "question-0",
+        "kind": "FAQ",
+        "fields": {
+          "title": "Which identity platforms do you work with?",
+          "body": "Our dedicated teams focus on SailPoint IdentityIQ, SailPoint Identity Security Cloud and Saviynt."
+        },
+        "id": "FAQ-question-0",
+        "visible": true
+      },
+      {
+        "slug": "question-1",
+        "kind": "FAQ",
+        "fields": {
+          "title": "Can we request IAM professionals for an existing project?",
+          "body": "Yes. Use Workforce Solutions to describe the platform, project duration, experience and start date. Availability must be confirmed separately."
+        },
+        "id": "FAQ-question-1",
+        "visible": true
+      },
+      {
+        "slug": "question-2",
+        "kind": "FAQ",
+        "fields": {
+          "title": "Can I apply without an advertised vacancy?",
+          "body": "Yes. Use the general résumé option under Careers. Keep the private reference to check the status of a saved application."
+        },
+        "id": "FAQ-question-2",
+        "visible": true
+      },
+      {
+        "slug": "question-3",
+        "kind": "FAQ",
+        "fields": {
+          "title": "Where is Securespunk based?",
+          "body": "Our current office is in Chanda Nagar, Hyderabad, Telangana, India."
+        },
+        "id": "FAQ-question-3",
+        "visible": true
+      },
+      {
+        "slug": "question-4",
+        "kind": "FAQ",
+        "fields": {
+          "title": "Does an enquiry confirm a meeting?",
+          "body": "No. A discussion date and time must be agreed with the team."
+        },
+        "id": "FAQ-question-4",
+        "visible": true
+      },
+      {
+        "kind": "Labels",
+        "slug": "labels",
+        "fields": {
+          "Services": "Services",
+          "Resources": "Resources",
+          "Connect": "Connect",
+          "Mission": "Mission",
+          "Vision": "Vision",
+          "Clients & partners": "Clients & partners",
+          "Testimonials": "Testimonials",
+          "Gallery": "Gallery",
+          "Other offices": "Other offices",
+          "Job openings": "Job openings",
+          "Ask Securespunk": "Ask Securespunk",
+          "Privacy settings": "Privacy settings",
+          "Learn more →": "Learn more →",
+          "Our culture": "Our culture",
+          "Life at Securespunk": "Life at Securespunk",
+          "Discuss this use case": "Discuss this use case",
+          "All": "All",
+          "Who we are": "Who we are",
+          "Identity Security Expertise Built Around Your Business": "Identity Security Expertise Built Around Your Business",
+          "About us": "About us",
+          "Our delivery model": "Our delivery model",
+          "Developing Talent. Delivering Expertise.": "Developing Talent. Delivering Expertise.",
+          "Interactive walkthrough": "Interactive walkthrough",
+          "Follow an identity through 11 stages": "Follow an identity through 11 stages",
+          "Talk to our experts": "Talk to our experts",
+          "IAM workforce solutions": "IAM workforce solutions",
+          "Extend Your Team with Specialized IAM Professionals": "Extend Your Team with Specialized IAM Professionals",
+          "Request IAM Professionals": "Request IAM Professionals",
+          "Our approach": "Our approach",
+          "What a project can involve": "What a project can involve",
+          "Example": "Example",
+          "In practice": "In practice",
+          "Identity and access management services": "Identity and access management services",
+          "From planning to daily operations": "From planning to daily operations",
+          "Business enquiry": "Business enquiry",
+          "Our technology teams": "Our technology teams",
+          "Identity platforms": "Identity platforms",
+          "All services": "All services",
+          "The challenge": "The challenge",
+          "Business problem": "Business problem",
+          "Platform capabilities": "Platform capabilities",
+          "Our dedicated ": "Our dedicated ",
+          "Implementation": "Implementation",
+          "Integration": "Integration",
+          "Lifecycle example": "Lifecycle example",
+          "FAQ": "FAQ",
+          "Common questions": "Common questions",
+          "How can we get started?": "How can we get started?",
+          "Platform documentation ↗": "Platform documentation ↗",
+          "A practical example": "A practical example",
+          "Apply the idea": "Apply the idea",
+          "What to try": "What to try",
+          "Continue reading": "Continue reading",
+          "Related insights": "Related insights",
+          "Established": "Established",
+          "Core identity platforms": "Core identity platforms",
+          "Hyderabad": "Hyderabad",
+          "Telangana, India": "Telangana, India",
+          "IAM": "IAM",
+          "Primary practice": "Primary practice",
+          "Our services": "Our services",
+          "Identity security and technology services": "Identity security and technology services",
+          "Core technologies": "Core technologies",
+          "Specialized Expertise in Enterprise Identity Platforms": "Specialized Expertise in Enterprise Identity Platforms",
+          "Why Securespunk": "Why Securespunk",
+          "How we work with you": "How we work with you",
+          "Industries": "Industries",
+          "Example use cases": "Example use cases",
+          "Careers": "Careers",
+          "Build Your Career in Identity Security": "Build Your Career in Identity Security",
+          "Explore careers": "Explore careers",
+          "Insights": "Insights",
+          "Identity security essentials": "Identity security essentials",
+          "Let’s Start a Conversation": "Let’s Start a Conversation",
+          "Our journey": "Our journey",
+          "From Hyderabad to enterprise IAM": "From Hyderabad to enterprise IAM",
+          "Today": "Today",
+          "Our teams specialize in SailPoint IdentityIQ, SailPoint Identity Security Cloud and Saviynt.": "Our teams specialize in SailPoint IdentityIQ, SailPoint Identity Security Cloud and Saviynt.",
+          "Explore our practice": "Explore our practice",
+          "Our office": "Our office",
+          "Directions": "Directions",
+          "Official website ↗": "Official website ↗",
+          "LinkedIn ↗": "LinkedIn ↗",
+          "HR · ": "HR · ",
+          "Get in touch": "Get in touch",
+          "Contact us": "Contact us",
+          "Identity security · Technology · Consulting": "Identity security · Technology · Consulting",
+          "Home": "Home",
+          "Company": "Company",
+          "Our people": "Our people",
+          "Explore Our Services": "Explore Our Services",
+          "Talk to Our Experts": "Talk to Our Experts",
+          "Our story, values and offices": "Our story, values and offices",
+          "Core Team": "Core Team",
+          "Meet the people behind our work": "Meet the people behind our work",
+          "Technologies": "Technologies",
+          "Identity and engineering tools": "Identity and engineering tools",
+          "Case studies": "Case studies",
+          "Explore our project work": "Explore our project work",
+          "Introduce yourself to our team": "Introduce yourself to our team",
+          "Contact": "Contact",
+          "Email, phone and office locations": "Email, phone and office locations",
+          "Culture": "Culture",
+          "Platforms": "Platforms",
+          "Learning": "Learning",
+          "Apply": "Apply",
+          "All insights": "All insights",
+          "Contact Us": "Contact Us",
+          "Request professionals": "Request professionals",
+          "Escape": "Escape",
+          "Navigation": "Navigation",
+          "Close ": "Close ",
+          "Close ×": "Close ×",
+          "Explore ": "Explore ",
+          "Let’s Talk": "Let’s Talk",
+          "About Us": "About Us",
+          "FAQs": "FAQs",
+          "Sitemap": "Sitemap",
+          "Office location": "Office location",
+          "General application": "General application",
+          "IAM professionals": "IAM professionals",
+          "Attach your résumé in your email app and send it to ": "Attach your résumé in your email app and send it to ",
+          "Open email draft": "Open email draft",
+          "Why join us": "Why join us",
+          "Learning and development": "Learning and development",
+          "From technical foundations to enterprise identity security": "From technical foundations to enterprise identity security",
+          "Recruitment": "Recruitment",
+          "Apply by email": "Apply by email",
+          "Employee joining": "Employee joining",
+          "Mira joins Finance. Her manager confirms her start date and reporting line.": "Mira joins Finance. Her manager confirms her start date and reporting line.",
+          "HR identity creation": "HR identity creation",
+          "HR creates employee record E104 with her team and manager.": "HR creates employee record E104 with her team and manager.",
+          "Identity aggregation": "Identity aggregation",
+          "The identity platform imports the HR record and available directory accounts.": "The identity platform imports the HR record and available directory accounts.",
+          "Account correlation": "Account correlation",
+          "A matching employee ID links Mira to her existing directory account.": "A matching employee ID links Mira to her existing directory account.",
+          "Birthright access": "Birthright access",
+          "Basic permissions include email and the staff portal.": "Basic permissions include email and the staff portal.",
+          "Access request and approval": "Access request and approval",
+          "Mira requests financial reports. The report owner checks her duties and approves read access.": "Mira requests financial reports. The report owner checks her duties and approves read access.",
+          "Provisioning": "Provisioning",
+          "The connector adds Mira to the reporting group and verifies the update.": "The connector adds Mira to the reporting group and verifies the update.",
+          "Department change": "Department change",
+          "Mira moves to Operations. Her old finance permissions are flagged for removal.": "Mira moves to Operations. Her old finance permissions are flagged for removal.",
+          "Access review": "Access review",
+          "Her manager confirms the operations tools and removes finance reporting.": "Her manager confirms the operations tools and removes finance reporting.",
+          "Termination": "Termination",
+          "HR records her last day. The departure triggers an access shutdown.": "HR records her last day. The departure triggers an access shutdown.",
+          "Deprovisioning": "Deprovisioning",
+          "Accounts are disabled, memberships removed and failures sent for follow-up.": "Accounts are disabled, memberships removed and failures sent for follow-up.",
+          "Previous": "Previous",
+          "Restart": "Restart",
+          "Next stage": "Next stage",
+          "What are you looking to do?": "What are you looking to do?",
+          "Securespunk Technologies": "Securespunk Technologies",
+          "Meet the team": "Meet the team"
+        },
+        "id": "Labels-labels",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "intro-0",
+        "fields": {
+          "area": "intro",
+          "number": "",
+          "title": "",
+          "body": "Founded in 2022, Securespunk Technologies Private Limited is a Hyderabad-based technology consulting company specializing in Identity and Access Management (IAM), Identity Governance and Administration (IGA), and enterprise technology solutions."
+        },
+        "id": "Sections-intro-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "intro-1",
+        "fields": {
+          "area": "intro",
+          "number": "",
+          "title": "",
+          "body": "Our team brings specialized knowledge of SailPoint IdentityIQ, SailPoint Identity Security Cloud and Saviynt to help organizations manage identities, streamline access processes and strengthen security governance."
+        },
+        "id": "Sections-intro-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "intro-2",
+        "fields": {
+          "area": "intro",
+          "number": "",
+          "title": "",
+          "body": "We combine technical expertise, continuous learning and close collaboration with client teams to address real-world identity security challenges."
+        },
+        "id": "Sections-intro-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "intro-3",
+        "fields": {
+          "area": "intro",
+          "number": "",
+          "title": "",
+          "body": "Beyond identity security, we also provide custom software development, web development, system integration and IT consulting services."
+        },
+        "id": "Sections-intro-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "delivery-0",
+        "fields": {
+          "area": "delivery",
+          "number": "01",
+          "title": "Talent Acquisition",
+          "body": "We identify individuals with strong technical foundations and an interest in identity security."
+        },
+        "id": "Sections-delivery-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "delivery-1",
+        "fields": {
+          "area": "delivery",
+          "number": "02",
+          "title": "Specialized Training",
+          "body": "Our professionals receive focused training in SailPoint IdentityIQ, SailPoint ISC and Saviynt."
+        },
+        "id": "Sections-delivery-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "delivery-2",
+        "fields": {
+          "area": "delivery",
+          "number": "03",
+          "title": "Practical Development",
+          "body": "Team members strengthen their skills through hands-on exercises, technical scenarios and internal assessments."
+        },
+        "id": "Sections-delivery-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "delivery-3",
+        "fields": {
+          "area": "delivery",
+          "number": "04",
+          "title": "Client Engagement",
+          "body": "Professionals are aligned with client projects based on their technical capabilities and project requirements."
+        },
+        "id": "Sections-delivery-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "delivery-4",
+        "fields": {
+          "area": "delivery",
+          "number": "05",
+          "title": "Continuous Improvement",
+          "body": "We encourage ongoing learning, knowledge sharing and professional development throughout client engagements."
+        },
+        "id": "Sections-delivery-4",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-0",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Dedicated IAM Expertise",
+          "body": "Our primary focus on identity security allows us to develop specialized technical knowledge."
+        },
+        "id": "Sections-reasons-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-1",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Multi-Platform Capabilities",
+          "body": "Our team works across SailPoint IdentityIQ, SailPoint ISC and Saviynt."
+        },
+        "id": "Sections-reasons-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-2",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Skilled Professionals",
+          "body": "We invest in technical training and practical development to prepare professionals for enterprise projects."
+        },
+        "id": "Sections-reasons-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-3",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Flexible Engagement",
+          "body": "We align our technical resources with client requirements and project needs."
+        },
+        "id": "Sections-reasons-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-4",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Continuous Learning",
+          "body": "Our teams regularly strengthen their knowledge through training, collaboration and hands-on practice."
+        },
+        "id": "Sections-reasons-4",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "reasons-5",
+        "fields": {
+          "area": "reasons",
+          "number": "",
+          "title": "Broader Technology Capabilities",
+          "body": "Our software development and integration capabilities complement our identity security services."
+        },
+        "id": "Sections-reasons-5",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-0",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Banking and Financial Services",
+          "body": "Managing sensitive application access, segregation of duties and access reviews."
+        },
+        "id": "Sections-industries-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-1",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Healthcare",
+          "body": "Supporting controlled access to healthcare applications and sensitive information."
+        },
+        "id": "Sections-industries-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-2",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Retail and E-Commerce",
+          "body": "Managing workforce identities across business applications and digital platforms."
+        },
+        "id": "Sections-industries-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-3",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "IT and Technology",
+          "body": "Supporting employee, contractor and third-party access across enterprise environments."
+        },
+        "id": "Sections-industries-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-4",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Manufacturing",
+          "body": "Managing access across corporate systems, business applications and operational teams."
+        },
+        "id": "Sections-industries-4",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-5",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Telecommunications",
+          "body": "Supporting identity lifecycle management across distributed enterprise environments."
+        },
+        "id": "Sections-industries-5",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "industries-6",
+        "fields": {
+          "area": "industries",
+          "number": "",
+          "title": "Enterprise IT",
+          "body": "Coordinate approvals across directories, internal applications and cloud services."
+        },
+        "id": "Sections-industries-6",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "life-0",
+        "fields": {
+          "area": "life",
+          "number": "",
+          "title": "",
+          "body": "At Securespunk Technologies, we believe that professional growth begins with continuous learning and collaboration. We encourage our employees to explore new technologies, share knowledge and develop the confidence to solve real-world technical challenges."
+        },
+        "id": "Sections-life-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "life-1",
+        "fields": {
+          "area": "life",
+          "number": "",
+          "title": "",
+          "body": "From technical training and knowledge-sharing sessions to team celebrations and workplace activities, we aim to create an environment where people can develop their careers together."
+        },
+        "id": "Sections-life-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "statistics-0",
+        "fields": {
+          "area": "statistics",
+          "number": "",
+          "title": "2022",
+          "body": "Established"
+        },
+        "id": "Sections-statistics-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "statistics-1",
+        "fields": {
+          "area": "statistics",
+          "number": "",
+          "title": "03",
+          "body": "Core identity platforms"
+        },
+        "id": "Sections-statistics-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "statistics-2",
+        "fields": {
+          "area": "statistics",
+          "number": "",
+          "title": "Hyderabad",
+          "body": "Telangana, India"
+        },
+        "id": "Sections-statistics-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "statistics-3",
+        "fields": {
+          "area": "statistics",
+          "number": "",
+          "title": "IAM",
+          "body": "Primary practice"
+        },
+        "id": "Sections-statistics-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-0",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Employee joining",
+          "body": "Mira joins Finance. Her manager confirms her start date and reporting line."
+        },
+        "id": "Sections-lifecycle-0",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-1",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "HR identity creation",
+          "body": "HR creates employee record E104 with her team and manager."
+        },
+        "id": "Sections-lifecycle-1",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-2",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Identity aggregation",
+          "body": "The identity platform imports the HR record and available directory accounts."
+        },
+        "id": "Sections-lifecycle-2",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-3",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Account correlation",
+          "body": "A matching employee ID links Mira to her existing directory account."
+        },
+        "id": "Sections-lifecycle-3",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-4",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Birthright access",
+          "body": "Basic permissions include email and the staff portal."
+        },
+        "id": "Sections-lifecycle-4",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-5",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Access request and approval",
+          "body": "Mira requests financial reports. The report owner checks her duties and approves read access."
+        },
+        "id": "Sections-lifecycle-5",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-6",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Provisioning",
+          "body": "The connector adds Mira to the reporting group and verifies the update."
+        },
+        "id": "Sections-lifecycle-6",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-7",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Department change",
+          "body": "Mira moves to Operations. Her old finance permissions are flagged for removal."
+        },
+        "id": "Sections-lifecycle-7",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-8",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Access review",
+          "body": "Her manager confirms the operations tools and removes finance reporting."
+        },
+        "id": "Sections-lifecycle-8",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-9",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Termination",
+          "body": "HR records her last day. The departure triggers an access shutdown."
+        },
+        "id": "Sections-lifecycle-9",
+        "visible": true
+      },
+      {
+        "kind": "Sections",
+        "slug": "lifecycle-10",
+        "fields": {
+          "area": "lifecycle",
+          "number": "",
+          "title": "Deprovisioning",
+          "body": "Accounts are disabled, memberships removed and failures sent for follow-up."
+        },
+        "id": "Sections-lifecycle-10",
+        "visible": true
+      },
+      {
+        "kind": "Team",
+        "id": "TEAM001",
+        "slug": "team001",
+        "visible": true,
+        "displayOrder": 1,
+        "fields": {
+          "name": "Vikram Rao",
+          "designation": "Managing Director",
+          "department": "Leadership",
+          "experience": "",
+          "biography": "Vikram works with clients to set priorities for identity security projects and decide which applications to bring on board first.",
+          "expertise": "",
+          "certifications": "",
+          "linkedin": "",
+          "portrait": "/team/member-1.png",
+          "isSample": true
+        }
+      },
+      {
+        "kind": "Team",
+        "id": "TEAM002",
+        "slug": "team002",
+        "visible": true,
+        "displayOrder": 2,
+        "fields": {
+          "name": "Meera Iyer",
+          "designation": "Head of Operations",
+          "department": "Leadership",
+          "experience": "",
+          "biography": "Meera coordinates project teams, training and delivery schedules so engineers have the support they need at each stage.",
+          "expertise": "",
+          "certifications": "",
+          "linkedin": "",
+          "portrait": "/team/member-2.png",
+          "isSample": true
+        }
+      },
+      {
+        "kind": "Team",
+        "id": "TEAM003",
+        "slug": "team003",
+        "visible": true,
+        "displayOrder": 3,
+        "fields": {
+          "name": "Aditya Mehta",
+          "designation": "Technology Director",
+          "department": "Leadership",
+          "experience": "",
+          "biography": "Aditya designs identity workflows and guides engineers through integrations with SailPoint, Saviynt and enterprise applications.",
+          "expertise": "",
+          "certifications": "",
+          "linkedin": "",
+          "portrait": "/team/member-3.png",
+          "isSample": true
+        }
+      }
+    ]
+  },
+  "files": {}
+};

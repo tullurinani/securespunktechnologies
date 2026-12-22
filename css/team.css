@@ -1,0 +1,84 @@
+.teamHero > .wrap {
+  gap: 3vw;
+}
+.teamHero .sphere {
+  max-width: 470px;
+  height: auto;
+}
+body[data-slug="core-team"] .contentArea h2 {
+  margin-top: 18px;
+}
+body[data-slug="core-team"] .peopleGrid {
+  max-width: 1160px;
+  margin: 42px auto 18px;
+  gap: clamp(26px, 3vw, 42px);
+}
+body[data-slug="core-team"] .person {
+  text-align: center;
+}
+.person .backdrop {
+  background: linear-gradient(145deg, #def7ef, #8edac6);
+  inset: 14% 0 0;
+  border-radius: 18px;
+  transition: box-shadow 0.35s;
+}
+.person .backdrop:after {
+  display: none;
+}
+.person .cutout img {
+  object-fit: contain;
+  object-position: center bottom;
+}
+.person:is(:hover, :focus-within) .backdrop {
+  background: linear-gradient(145deg, #a5ecd6, #38b582);
+  box-shadow: none;
+}
+.person:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 8px;
+  border-radius: 18px;
+}
+body[data-slug="core-team"] main .person h3 {
+  color: var(--ink);
+  margin: 24px 0 9px;
+  font-size: clamp(22px, 2vw, 30px);
+}
+body[data-slug="core-team"] main .person b {
+  display: block;
+  color: var(--green);
+  letter-spacing: 0.075em;
+  font: 600 13px/1.5 monospace;
+  text-transform: uppercase;
+}
+body[data-slug="core-team"] main .person p {
+  font-size: 15px;
+  color: inherit;
+  margin: 14px auto 0;
+  line-height: 1.65;
+  max-width: 38ch;
+}
+@media (max-width: 1024px) and (min-width: 761px) {
+  body[data-slug="core-team"] .peopleGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .teamHero > .wrap,
+  body[data-slug="core-team"] .peopleGrid {
+    grid-template-columns: 1fr;
+  }
+  .teamHero .sphere {
+    max-width: 270px;
+  }
+  .person {
+    max-width: 390px;
+    margin: auto;
+    width: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .person .cutout img,
+  .person .backdrop {
+    transition: none;
+  }
+}

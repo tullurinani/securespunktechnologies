@@ -1,0 +1,114 @@
+[hidden] {
+  display: none !important;
+}
+#warning:not([hidden]) {
+  background: #fff3cd;
+  color: #493600;
+  padding: 12px;
+  text-align: center;
+  font: 600 14px/1.5 system-ui;
+}
+
+.spin {
+  animation: spin 90s linear infinite;
+}
+@keyframes spin {
+  to {
+    transform: rotate(-360deg);
+  }
+}
+.sample {
+  display: inline-block;
+  font-size: 12px;
+  margin-top: 10px;
+  opacity: 0.8;
+}
+.initials {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  inset: 15% 0 0;
+  font:
+    800 clamp(50px, 8vw, 100px) Manrope,
+    sans-serif;
+  color: #075046;
+}
+.hero,
+.barline,
+.chapter,
+.tools {
+  overflow-wrap: anywhere;
+}
+.barline .tiles a::after {
+  content: "↗";
+}
+.panel details {
+  margin-block: 16px 0;
+}
+.panel summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+.entry textarea,
+.entry input,
+.entry button {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+.entry button:not(.btn) {
+  background: transparent;
+  color: inherit;
+}
+#main:focus {
+  outline: none;
+}
+.chapter {
+  scroll-margin-top: 84px;
+}
+@media (max-width: 760px) {
+  .facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cover svg {
+    max-width: 32%;
+  }
+  .entry > * {
+    max-width: 100%;
+  }
+  .barline .tiles a {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+  .tiles {
+    padding: 10px;
+  }
+  .front .split,
+  .pair,
+  .entry,
+  .collection,
+  .footgrid,
+  .tiles {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 360px) {
+  .barline .logo {
+    width: 112px;
+  }
+  .barline > .btn {
+    padding-inline: 6px;
+  }
+  .facts b {
+    font-size: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation: none;
+  }
+}
+.orbit svg {
+  width: 100%;
+  height: 100%;
+}
