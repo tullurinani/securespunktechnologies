@@ -1,0 +1,5 @@
+.sstVerification{grid-column:1/-1;min-width:0;max-width:100%;margin:2px 0;display:grid;gap:8px;justify-items:start}
+.sstVerificationWidget{width:100%;min-width:0}
+.sstVerification .sstVerificationStatus{font-size:.83rem;line-height:1.4;margin:0;color:inherit}
+.sstVerification .sstVerificationRetry{width:auto;min-height:36px;padding:7px 14px;font-size:.85rem;background:transparent;color:inherit;border:1px solid currentColor;border-radius:8px}
+.bizForm button:disabled,.hireForm .sendJob:disabled{opacity:.55;cursor:not-allowed}

@@ -91,7 +91,7 @@ function Industries() {
       p(body),
       cta(
         "Discuss this use case",
-        "/contact-us?topic=" + encodeURIComponent(title),
+        enquiryLink(title),
       ),
     ),
   );
@@ -161,7 +161,7 @@ function Body({ item }) {
     );
   const discuss = cta(
     "Talk to our experts",
-    "/contact-us?topic=" + encodeURIComponent(f.title),
+    enquiryLink(f.title),
   );
   if (kind === "Service")
     return frag(
@@ -316,11 +316,7 @@ function Body({ item }) {
           "Our services",
           "Identity security and technology services",
           frag(
-            cards(
-              services
-                .filter((item) => item.slug !== "iam-consulting")
-                .slice(0, 6),
-            ),
+            offerCards(serviceOffers()),
             cta("All services", "/services", true),
           ),
         ),
@@ -342,7 +338,7 @@ function Body({ item }) {
             ),
           ),
         ),
-        section("Industries", "Example use cases", h(Industries)),
+        section("Industries", "How access needs vary by industry", h(Industries)),
         life(),
         section(
           "Careers",
@@ -391,13 +387,25 @@ function Body({ item }) {
     case "insights":
       return h(Insights);
     case "faq":
-      return group("FAQ").map((i) => faqItem(i.fields.title, i.fields.body));
+      return frag(group("FAQ").map((i) => faqItem(i.fields.title, i.fields.body)),
+        h("div",{className:"actions supportActions"},cta("Apply now","/careers#apply"),
+          cta("Send a business enquiry",enquiryLink(),true)));
+    case "recruitment-privacy":
+      return section("Recruitment","Questions about your application",
+        frag(p("Include your application ID so our team can find your submission. Please leave out passwords, bank details and identity documents."),
+          h("div",{className:"actions"},cta(brand.careersEmail,"mailto:"+brand.careersEmail),cta("Careers","/careers",true))));
+    case "privacy":
+    case "accessibility":
+    case "terms":
+    case "cookies":
+      return h("div",{className:"actions supportActions"},cta(brand.email,"mailto:"+brand.email),
+        brand.phone && cta(brand.phone,phoneHref(brand.phone),true));
     case "sitemap":
       return ["Page", "Service", "Technology", "Article"].map((k) =>
         h(
           "div",
           { key: k },
-          h("h2", null, k + "s"),
+          h("h2", null, k === "Technology" ? "Technologies" : k + "s"),
           group(k).map((i) =>
             h(
               "a",
@@ -412,8 +420,13 @@ function Body({ item }) {
   }
 }
 function PublicPage({ item }) {
-  if (item.slug === "contact-us") return contactView(item);
-  if (item.slug === "sales") return salesView(item);
+  if (item.slug === "contact-us") return refreshedContact(item);
+  if (item.slug === "sales") return refreshedSales(item);
+  if (item.slug === "services") return serviceLanding(item);
+  if (item.slug === "workforce-solutions") return staffingPage(item);
+  if (item.slug === "corporate-training") return trainingPage(item);
+  if (item.slug === "technologies") return technologyLanding(item);
+  if (item.kind === "Technology" || item.kind === "Service") return refreshedDetail(item);
   if (item.slug === "careers") return Careers({ item });
   const directory = item.slug === "core-team";
   const home = item.slug === "home",
@@ -449,8 +462,8 @@ function PublicPage({ item }) {
                   "a",
                   { href: "/" },
                   "Home / " +
-                    (item.slug === "technologies"
-                      ? "Technologies"
+                    (item.kind === "Page"
+                      ? ({"insights":"Insights","about":"About us","industries":"Industries","faq":"FAQs","privacy":"Privacy","recruitment-privacy":"Recruitment privacy","accessibility":"Accessibility","cookies":"Cookies","terms":"Terms","sitemap":"Sitemap"}[item.slug] || f.title)
                       : f.category || item.kind),
                 ),
           h("h1", null, f.title),
@@ -514,7 +527,7 @@ function additional(item) {
                 p(f.body),
                 p(f.outcome),
                 p(f.attribution),
-                f.phone && h("a", { href: "tel:" + f.phone }, f.phone),
+                f.phone && h("a", { href: phoneHref(f.phone) }, f.phone),
                 f.map && h("a", { href: f.map }, "Directions"),
               ),
             ),

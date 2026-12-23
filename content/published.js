@@ -10,10 +10,10 @@ const published = {
           "legal": "Securespunk Technologies Private Limited",
           "cin": "U72200TG2022PTC160786",
           "location": "Chanda Nagar, Hyderabad, Telangana, India",
-          "email": "hr@securespunktechnologies.com",
+          "email": "info@securespunktechnologies.com",
           "social": "https://in.linkedin.com/company/securespunk-technologies-pvt-ltd/",
           "website": "https://securespunktechnologies.com/",
-          "phone": "",
+          "phone": "+91 96189 72512",
           "map": "",
           "businessEmail": "",
           "logo": "/logo.jpg",
@@ -26,7 +26,8 @@ const published = {
           "technologyLayout": "dropdown",
           "salesContactName": "",
           "salesPhone": "",
-          "salesEmail": ""
+          "salesEmail": "",
+          "careersEmail": "careers@securespunktechnologies.com"
         },
         "id": "Settings-brand",
         "visible": true
@@ -36,7 +37,7 @@ const published = {
         "slug": "home",
         "fields": {
           "title": "Securing Identities.\nEmpowering Enterprises.",
-          "body": "Securespunk Technologies specializes in Identity and Access Management (IAM), helping organizations manage digital identities, govern access and strengthen enterprise security through SailPoint, Saviynt and tailored technology solutions.",
+          "body": "Securespunk Technologies helps enterprises build secure identity environments and strengthen their delivery teams. We provide IAM specialists, identity consulting and implementation, corporate training and custom application development.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -63,8 +64,8 @@ const published = {
         "kind": "Page",
         "slug": "services",
         "fields": {
-          "title": "Identity security and technology services",
-          "body": "Start with access governance, implementation or ongoing operations. Our development teams also build software and connect applications.",
+          "title": "Services",
+          "body": "Find specialist IAM talent, strengthen your identity security programme and deliver technology projects with a team that understands enterprise access and engineering.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -78,7 +79,7 @@ const published = {
         "slug": "technologies",
         "fields": {
           "title": "Identity & access technologies",
-          "body": "Explore platforms for identity governance, workforce access, privileged accounts, cloud permissions and customer sign-in.",
+          "body": "Explore tools across identity governance, workforce access, cloud and privileged access, and customer identity. Find the platform that fits your project and discuss specialist support.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -92,7 +93,7 @@ const published = {
         "slug": "industries",
         "fields": {
           "title": "Identity decisions across industries",
-          "body": "Explore scenarios that illustrate common access decisions. These examples are hypothetical.",
+          "body": "Explore how access needs differ across banking, healthcare, retail and other industries. Select a sector to see which decisions matter for its teams.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -106,7 +107,7 @@ const published = {
         "slug": "careers",
         "fields": {
           "title": "We're Hiring!",
-          "body": "At Securespunk Technologies, we are always looking for talented individuals who are passionate about technology, identity security and innovation. Explore opportunities to grow your career with us.",
+          "body": "Join our team in identity security, software development or IT consulting. Tell us which role you want and share a project you’re proud of.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -133,11 +134,11 @@ const published = {
         "kind": "Page",
         "slug": "contact-us",
         "fields": {
-          "title": "Let’s Start a Conversation",
-          "body": "Whether you are looking for identity security expertise, technical professionals, software development services or career opportunities, our team would be happy to hear from you.",
+          "title": "Contact Us",
+          "body": "Have a question about Securespunk or our services? Reach our team using the contact details below, or send us a message.",
           "image": "",
-          "seoTitle": "",
-          "seoDescription": "",
+          "seoTitle": "Contact Us | Securespunk Technologies",
+          "seoDescription": "Have a question about Securespunk or our services? Reach our team using the contact details below, or send us a message.",
           "hiddenSections": []
         },
         "id": "Page-contact-us",
@@ -148,7 +149,7 @@ const published = {
         "slug": "faq",
         "fields": {
           "title": "Frequently asked questions",
-          "body": "Explore the identity practice, recruitment and ways to work with us.",
+          "body": "Find out how to apply, what to include in a project enquiry and how to reach the right team.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -176,7 +177,7 @@ const published = {
         "slug": "privacy",
         "fields": {
           "title": "Privacy Policy",
-          "body": "When you submit a business enquiry, we store your details and message in Google Sheets so our team can respond. Please leave out passwords and confidential client data. Email links open a draft in your email app. We receive your contact details and message when you send the email and use them to respond to your enquiry.",
+          "body": "We store business enquiries in Google Sheets and use your contact details and project description to respond. If you use a direct email link, we receive your message when you send it from your email app. Please leave out passwords, personal records and confidential client information.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -190,7 +191,7 @@ const published = {
         "slug": "recruitment-privacy",
         "fields": {
           "title": "Recruitment Privacy Notice",
-          "body": "When you submit an application, your contact details, work information, message and resume are sent to our recruitment team through Google Apps Script and stored in Google Sheets and Google Drive for recruitment review. To request a correction or deletion, contact our HR team.",
+          "body": "We use the contact details, work history, message and résumé you submit to review your application. Google Apps Script sends the details to Google Sheets and saves the résumé in Google Drive. To ask for a correction or deletion, email our recruitment team with your application ID.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -232,7 +233,7 @@ const published = {
         "slug": "accessibility",
         "fields": {
           "title": "Accessibility",
-          "body": "Use Tab and Enter to navigate, Escape to dismiss menus and your reduced-motion setting to limit movement. Please report access barriers through Contact Us.",
+          "body": "Use Tab and Shift+Tab to move through the site, Enter to follow links and Escape to close menus. Turn on reduced motion in your device settings to limit animation. If a page is difficult to use, tell us which page, device and browser you were using.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -364,8 +365,8 @@ const published = {
         "kind": "Service",
         "slug": "workforce-solutions",
         "fields": {
-          "title": "IAM Workforce Solutions",
-          "body": "Extend your team with specialized IAM professionals across SailPoint IdentityIQ, SailPoint ISC and Saviynt.",
+          "title": "Staff Augmentation",
+          "body": "Extend your team with skilled IAM professionals and engineers. From SailPoint and Saviynt to access management, privileged identity and application development, discuss the specialist capabilities your project requires.",
           "steps": [
             "Describe your platform, project stage and deliverables.",
             "Specify experience, start date, location and duration.",
@@ -374,7 +375,7 @@ const published = {
           ],
           "example": "An enterprise preparing to onboard new applications needs engineers familiar with the platform and its existing delivery process.",
           "image": "",
-          "seoTitle": "",
+          "seoTitle": "IAM Staff Augmentation | Securespunk Technologies",
           "seoDescription": "",
           "hiddenSections": []
         },
@@ -563,7 +564,7 @@ const published = {
           "title": "Understanding Identity Governance and Administration",
           "category": "Governance",
           "body": "Identity governance gives organizations a way to explain why someone has access and who is responsible for it.",
-          "example": "A directory might show that a user belongs to a group named FIN_042. A reviewer needs a business description, the owner and what the membership allows before making a decision.",
+          "example": "A directory group name rarely tells a reviewer what access it grants. Show the owner, business purpose and permissions so the reviewer can make a decision.",
           "action": "Choose a sensitive entitlement. Trace its request, approval, fulfilment and most recent review. Identify which evidence is difficult to find.",
           "image": "",
           "seoTitle": "",
@@ -753,7 +754,7 @@ const published = {
           "title": "How to Start a Career in Identity and Access Management",
           "category": "Careers",
           "body": "A good first IAM exercise is explaining how an employee gets an account and why it is removed.",
-          "example": "Use fictional records to model a hire, transfer and departure. Write down the source attributes, matching key, permissions, approval decisions and expected target accounts.",
+          "example": "Map a hire, transfer and departure on paper. Document which attributes identify an employee, who approves each permission and what should change in each connected application.",
           "action": "Practice explaining one failed account update to an application owner. Include what was expected, what actually happened and how to confirm recovery.",
           "image": "",
           "seoTitle": "",
@@ -837,7 +838,7 @@ const published = {
         "kind": "FAQ",
         "fields": {
           "title": "Can we request IAM professionals for an existing project?",
-          "body": "Yes. Use Workforce Solutions to describe the platform, project duration, experience and start date. Availability must be confirmed separately."
+          "body": "Yes. Use the business enquiry form and choose IAM Staffing and Resource Augmentation. Include the platform, number of people, experience level, project duration and preferred start date."
         },
         "id": "FAQ-question-1",
         "visible": true
@@ -847,7 +848,7 @@ const published = {
         "kind": "FAQ",
         "fields": {
           "title": "Can I apply without an advertised vacancy?",
-          "body": "Yes. Use the general résumé option under Careers. Keep the private reference to check the status of a saved application."
+          "body": "Yes. Open Careers, enter the role you want and attach a PDF, DOC or DOCX résumé up to 5 MB. Save the application ID shown after confirmation and include it in any follow-up."
         },
         "id": "FAQ-question-2",
         "visible": true
@@ -867,7 +868,7 @@ const published = {
         "kind": "FAQ",
         "fields": {
           "title": "Does an enquiry confirm a meeting?",
-          "body": "No. A discussion date and time must be agreed with the team."
+          "body": "An enquiry starts a conversation. Include your preferred dates and time zone. The meeting is confirmed when you and our team agree on a time."
         },
         "id": "FAQ-question-4",
         "visible": true
@@ -1005,27 +1006,27 @@ const published = {
           "Recruitment": "Recruitment",
           "Apply by email": "Apply by email",
           "Employee joining": "Employee joining",
-          "Mira joins Finance. Her manager confirms her start date and reporting line.": "Mira joins Finance. Her manager confirms her start date and reporting line.",
+          "The hiring manager confirms the start date, department and reporting line for a new employee.": "The hiring manager confirms the start date, department and reporting line for a new employee.",
           "HR identity creation": "HR identity creation",
-          "HR creates employee record E104 with her team and manager.": "HR creates employee record E104 with her team and manager.",
+          "HR records the employee’s team, manager and unique identifier in the personnel system.": "HR records the employee’s team, manager and unique identifier in the personnel system.",
           "Identity aggregation": "Identity aggregation",
-          "The identity platform imports the HR record and available directory accounts.": "The identity platform imports the HR record and available directory accounts.",
+          "The identity platform imports employee records and accounts from connected applications.": "The identity platform imports employee records and accounts from connected applications.",
           "Account correlation": "Account correlation",
-          "A matching employee ID links Mira to her existing directory account.": "A matching employee ID links Mira to her existing directory account.",
+          "A unique employee identifier links each person to the correct accounts. Unclear matches need review.": "A unique employee identifier links each person to the correct accounts. Unclear matches need review.",
           "Birthright access": "Birthright access",
-          "Basic permissions include email and the staff portal.": "Basic permissions include email and the staff portal.",
+          "The employee receives the basic tools required for the role, such as email and the staff portal.": "The employee receives the basic tools required for the role, such as email and the staff portal.",
           "Access request and approval": "Access request and approval",
-          "Mira requests financial reports. The report owner checks her duties and approves read access.": "Mira requests financial reports. The report owner checks her duties and approves read access.",
+          "The employee requests additional permissions. The application owner checks the business reason and decides what to approve.": "The employee requests additional permissions. The application owner checks the business reason and decides what to approve.",
           "Provisioning": "Provisioning",
-          "The connector adds Mira to the reporting group and verifies the update.": "The connector adds Mira to the reporting group and verifies the update.",
+          "A connector applies the approved permissions and checks the result in the target application.": "A connector applies the approved permissions and checks the result in the target application.",
           "Department change": "Department change",
-          "Mira moves to Operations. Her old finance permissions are flagged for removal.": "Mira moves to Operations. Her old finance permissions are flagged for removal.",
+          "A transfer triggers a review of old permissions and a request for access needed in the new role.": "A transfer triggers a review of old permissions and a request for access needed in the new role.",
           "Access review": "Access review",
-          "Her manager confirms the operations tools and removes finance reporting.": "Her manager confirms the operations tools and removes finance reporting.",
+          "Managers and application owners review remaining permissions and flag any that are no longer needed.": "Managers and application owners review remaining permissions and flag any that are no longer needed.",
           "Termination": "Termination",
-          "HR records her last day. The departure triggers an access shutdown.": "HR records her last day. The departure triggers an access shutdown.",
+          "HR confirms the employee’s last day so access can end at the agreed time.": "HR confirms the employee’s last day so access can end at the agreed time.",
           "Deprovisioning": "Deprovisioning",
-          "Accounts are disabled, memberships removed and failures sent for follow-up.": "Accounts are disabled, memberships removed and failures sent for follow-up.",
+          "Connected systems disable accounts and remove group memberships. The support team investigates any failures.": "Connected systems disable accounts and remove group memberships. The support team investigates any failures.",
           "Previous": "Previous",
           "Restart": "Restart",
           "Next stage": "Next stage",
@@ -1227,7 +1228,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Banking and Financial Services",
-          "body": "Managing sensitive application access, segregation of duties and access reviews."
+          "body": "Separate payment entry from approval. When an employee changes branches or roles, review transaction limits and remove access that no longer fits the role."
         },
         "id": "Sections-industries-0",
         "visible": true
@@ -1239,7 +1240,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Healthcare",
-          "body": "Supporting controlled access to healthcare applications and sensitive information."
+          "body": "Match access to clinical and administrative duties. Review temporary cover when a shift or assignment ends and keep a record of emergency access."
         },
         "id": "Sections-industries-1",
         "visible": true
@@ -1251,7 +1252,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Retail and E-Commerce",
-          "body": "Managing workforce identities across business applications and digital platforms."
+          "body": "Set up accounts for seasonal staff with clear end dates. Review who can process refunds, edit prices or export customer data."
         },
         "id": "Sections-industries-2",
         "visible": true
@@ -1263,7 +1264,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "IT and Technology",
-          "body": "Supporting employee, contractor and third-party access across enterprise environments."
+          "body": "Connect employee and contractor onboarding to project assignments. Review code repositories, cloud consoles and deployment permissions when a project ends."
         },
         "id": "Sections-industries-3",
         "visible": true
@@ -1275,7 +1276,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Manufacturing",
-          "body": "Managing access across corporate systems, business applications and operational teams."
+          "body": "Give plant teams access to the systems they use at their site. Set time limits for vendor access to maintenance tools and review permissions when shifts change."
         },
         "id": "Sections-industries-4",
         "visible": true
@@ -1287,7 +1288,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Telecommunications",
-          "body": "Supporting identity lifecycle management across distributed enterprise environments."
+          "body": "Coordinate accounts for field teams, support agents and partners across regions. Review who can change subscriber records or network configurations."
         },
         "id": "Sections-industries-5",
         "visible": true
@@ -1299,7 +1300,7 @@ const published = {
           "area": "industries",
           "number": "",
           "title": "Enterprise IT",
-          "body": "Coordinate approvals across directories, internal applications and cloud services."
+          "body": "Assign owners to business applications, route requests for approval and check that access changes reach directories, cloud services and internal systems."
         },
         "id": "Sections-industries-6",
         "visible": true
@@ -1383,7 +1384,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Employee joining",
-          "body": "Mira joins Finance. Her manager confirms her start date and reporting line."
+          "body": "The hiring manager confirms the start date, department and reporting line for a new employee."
         },
         "id": "Sections-lifecycle-0",
         "visible": true
@@ -1395,7 +1396,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "HR identity creation",
-          "body": "HR creates employee record E104 with her team and manager."
+          "body": "HR records the employee’s team, manager and unique identifier in the personnel system."
         },
         "id": "Sections-lifecycle-1",
         "visible": true
@@ -1407,7 +1408,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Identity aggregation",
-          "body": "The identity platform imports the HR record and available directory accounts."
+          "body": "The identity platform imports employee records and accounts from connected applications."
         },
         "id": "Sections-lifecycle-2",
         "visible": true
@@ -1419,7 +1420,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Account correlation",
-          "body": "A matching employee ID links Mira to her existing directory account."
+          "body": "A unique employee identifier links each person to the correct accounts. Unclear matches need review."
         },
         "id": "Sections-lifecycle-3",
         "visible": true
@@ -1431,7 +1432,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Birthright access",
-          "body": "Basic permissions include email and the staff portal."
+          "body": "The employee receives the basic tools required for the role, such as email and the staff portal."
         },
         "id": "Sections-lifecycle-4",
         "visible": true
@@ -1443,7 +1444,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Access request and approval",
-          "body": "Mira requests financial reports. The report owner checks her duties and approves read access."
+          "body": "The employee requests additional permissions. The application owner checks the business reason and decides what to approve."
         },
         "id": "Sections-lifecycle-5",
         "visible": true
@@ -1455,7 +1456,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Provisioning",
-          "body": "The connector adds Mira to the reporting group and verifies the update."
+          "body": "A connector applies the approved permissions and checks the result in the target application."
         },
         "id": "Sections-lifecycle-6",
         "visible": true
@@ -1467,7 +1468,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Department change",
-          "body": "Mira moves to Operations. Her old finance permissions are flagged for removal."
+          "body": "A transfer triggers a review of old permissions and a request for access needed in the new role."
         },
         "id": "Sections-lifecycle-7",
         "visible": true
@@ -1479,7 +1480,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Access review",
-          "body": "Her manager confirms the operations tools and removes finance reporting."
+          "body": "Managers and application owners review remaining permissions and flag any that are no longer needed."
         },
         "id": "Sections-lifecycle-8",
         "visible": true
@@ -1491,7 +1492,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Termination",
-          "body": "HR records her last day. The departure triggers an access shutdown."
+          "body": "HR confirms the employee’s last day so access can end at the agreed time."
         },
         "id": "Sections-lifecycle-9",
         "visible": true
@@ -1503,7 +1504,7 @@ const published = {
           "area": "lifecycle",
           "number": "",
           "title": "Deprovisioning",
-          "body": "Accounts are disabled, memberships removed and failures sent for follow-up."
+          "body": "Connected systems disable accounts and remove group memberships. The support team investigates any failures."
         },
         "id": "Sections-lifecycle-10",
         "visible": true
@@ -2337,11 +2338,11 @@ const published = {
         "id": "Page-sales",
         "visible": true,
         "fields": {
-          "title": "Talk to our sales team",
-          "body": "Tell us which skills, training or application your organisation needs. We’ll help you define the scope and discuss availability.",
+          "title": "Let’s Connect",
+          "body": "Looking for skilled IAM professionals, an identity security solution, corporate training or application development? Share your business requirements and tell us what you need.",
           "image": "",
-          "seoTitle": "",
-          "seoDescription": "",
+          "seoTitle": "Let’s Connect | Securespunk Technologies",
+          "seoDescription": "Looking for skilled IAM professionals, an identity security solution, corporate training or application development? Share your business requirements and tell us what you need.",
           "hiddenSections": []
         }
       },
@@ -2392,6 +2393,26 @@ const published = {
           "body": "Plan application onboarding, provisioning, access reviews or ongoing support. Share the systems in scope and the access problems your team wants to solve.",
           "image": ""
         }
+      },
+      {
+        "kind": "Service",
+        "slug": "corporate-training",
+        "fields": {
+          "title": "Corporate Training",
+          "body": "Enable your teams with practical IAM learning tailored to platform, experience and business goals.",
+          "steps": [
+            "Discuss learning objectives.",
+            "Design a training plan.",
+            "Review hands-on activities and outcomes."
+          ],
+          "example": "A team preparing for an IAM rollout needs foundation training and practice on the chosen platform.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        },
+        "id": "Service-corporate-training",
+        "visible": true
       }
     ]
   },

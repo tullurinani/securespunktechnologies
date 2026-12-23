@@ -1,11 +1,25 @@
 function route() {
   view.abort();
   view = new AbortController();
-  const [target, anchor] = location.hash.slice(1).split("#"),
-    [path, query] = target.split("?");
-  activePath = target || "home";
-  params = new URLSearchParams(query);
+  const path = document.body.dataset.route || "home";
+  const anchor = location.hash.slice(1);
+  activePath = path + location.search;
+  params = new URLSearchParams(location.search);
   syncContent();
+  if (path === "contact-us" && params.has("topic")) {
+    location.replace(linkFor("/sales" + location.search + "#enquiry"));
+    return;
+  }
+  // Accept bookmarks created by the earlier hash router, then navigate to the real page.
+  if (path === "home" && anchor) {
+    const [legacy, legacyAnchor] = anchor.split("#");
+    const [legacyPage, legacyQuery] = legacy.split("?");
+    const targetPath = legacyPage === "home" ? "/" : "/" + legacyPage;
+    if (records.some(r => r.visible && routes[r.kind] && url(r) === targetPath)) {
+      location.replace(linkFor(targetPath + (legacyQuery ? "?" + legacyQuery : "") + (legacyAnchor ? "#" + legacyAnchor : "")));
+      return;
+    }
+  }
   document.documentElement.classList.toggle("night", state.theme === "dark");
   document.body.className = "site";
   root.replaceChildren();
@@ -48,7 +62,7 @@ function route() {
     e.preventDefault();
     main.focus();
   };
-  root.append(skip, Header(), main, Footer(), Extras());
+  root.append(skip, Header(), main, Footer());
 
   if (!reduced.matches) {
     main.animate([{ opacity: 0.83 }, { opacity: 1 }], {
@@ -60,7 +74,7 @@ function route() {
         if (isIntersecting) {
           target.animate(
             [
-              { opacity: 0.7, transform: "translateY(10px)" },
+              { opacity: 0.6, transform: "translateY(12px)" },
               { opacity: 1, transform: "none" },
             ],
             { duration: 340, easing: "ease-out" },
@@ -69,7 +83,7 @@ function route() {
         }
       }),
     );
-    main.querySelectorAll(".chapter").forEach((el) => io.observe(el));
+    main.querySelectorAll(".chapter, .salesList article, .techExplorer, .salesLinks, .businessCard, .offerCard, .refreshProcess li, .refreshCTA, .staffExplorer").forEach((el) => io.observe(el));
     view.signal.addEventListener("abort", () => io.disconnect());
   }
   if (anchor)
@@ -77,5 +91,4 @@ function route() {
       document.getElementById(anchor)?.scrollIntoView({ behavior: "instant" }),
     );
 }
-addEventListener("hashchange", route);
 route();

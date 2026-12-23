@@ -1,88 +1,11 @@
-function Enquiry({ type = "contact", topic }) {
+function Enquiry({type="contact",topic}={}) {
   const workforce = type === "workforce";
-  const subject =
-    topic || (workforce ? "IAM professionals" : "Business enquiry");
-
-  const recipient = brand.businessEmail || brand.email;
-  const make = (caption, field, kind = "text") =>
-    h(
-      "label",
-      null,
-      caption,
-      h("input", {
-        name: field,
-        type: kind,
-        required: true,
-        maxlength: 160,
-        pattern: kind === "text" ? ".*\\S.*" : null,
-      }),
-    );
-  const form = h(
-    "form",
-    { className: "entry" },
-    make("Name", "name"),
-    make("Email", "email", "email"),
-    h(
-      "label",
-      { className: "wide" },
-      "Subject",
-      h("input", {
-        name: "subject",
-        required: true,
-        value: subject,
-        maxlength: 150,
-      }),
-    ),
-    h(
-      "label",
-      { className: "wide" },
-      "Message",
-      h("textarea", {
-        name: "message",
-        required: true,
-        rows: 4,
-        maxlength: 1400,
-      }),
-    ),
-    h("button", { className: "btn", type: "submit" }, "Open email draft"),
-
-    h(
-      "p",
-      { className: "wide", role: "status" },
-      "Drafts open in your email app.",
-    ),
-  );
-  form.onsubmit = async (e) => {
-    e.preventDefault();
-    const f = Object.fromEntries(new FormData(form)),
-      status = $('[role="status"]', form);
-    if (Object.values(f).some((v) => !v.trim())) {
-      status.textContent = "Complete each field.";
-      return;
-    }
-    status.textContent =
-      "Send the draft in your mail app. If it doesn’t open, email " +
-      recipient +
-      " directly.";
-    location.href =
-      "mailto:" +
-      recipient +
-      "?subject=" +
-      encodeURIComponent(f.subject) +
-      "&body=" +
-      encodeURIComponent(f.message + "\n\n" + f.name + "\n" + f.email);
-  };
-  return h(
-    "div",
-    { className: "panel" },
-    cta("Send a business enquiry", workforce ? "/contact-us?topic=IAM%20Staffing%20and%20Resource%20Augmentation#enquiry" : "/contact-us#enquiry"),
-    p(recipient),
-    cta(
-      "Open email draft",
-      "mailto:" + recipient + "?subject=" + encodeURIComponent(subject),
-    ),
-    h("details", null, h("summary", null, "Write a message"), form),
-  );
+  const subject = topic || (workforce ? "IAM Staffing and Resource Augmentation" : "");
+  const recipient = brand.salesEmail || brand.businessEmail || brand.email;
+  return h("div",{className:"panel enquiryLinks"},
+    p("Share your staffing, project or training requirements with our team."),
+    h("div",{className:"actions"},cta("Send a business enquiry",enquiryLink(subject)),
+      h("a",{className:"emailLink",href:"mailto:"+recipient},h(letterIcon),recipient)));
 }
 
 function jobOpenings() {
@@ -122,11 +45,14 @@ function jobOpenings() {
 }
 
 // Business enquiries go directly to the Sales deployment. No form data is persisted here.
-function businessForm() {
+function businessForm(mode = "business") {
+  const general = mode === "contact";
+  const submitText = general ? "Send message" : "Send enquiry";
+  const retryText = general ? "Retry message" : "Retry enquiry";
   const services = [
     "SailPoint IdentityIQ", "SailPoint Identity Security Cloud", "Saviynt",
     "IAM Implementation", "IAM Consulting", "IAM Staffing and Resource Augmentation",
-    "Application Development", "Other",
+    "Application Development", "Corporate Training", "Access Management / SSO", "Privileged Access Management", "Customer Identity", "Other",
   ];
   const topic = (params.get("topic") || "").trim().slice(0, 120);
   const service = services.find(s => s.toLowerCase() === topic.toLowerCase());
@@ -136,29 +62,34 @@ function businessForm() {
   const field = (title, name, type, autocomplete, placeholder, maxlength, mandatory) =>
     h("label", null, title, mandatory && required(),
       h("input", { name, type, autocomplete, placeholder, maxlength, required: mandatory }));
-  const send = h("button", { type: "submit" }, "Send enquiry", h(ArrowRight, { size: 19 }));
+  const send = h("button", { type: "submit" }, submitText, h(ArrowRight, { size: 19 }));
+  const challenge = mountTurnstile(send, general ? "contact" : "business");
   const status = h("div", { className: "bizStatus", role: "status", "aria-live": "polite", tabIndex: -1 });
   const fields = h("fieldset", null,
     field("Full name", "fullName", "text", "name", "Your name", 120, true),
     field("Company", "company", "text", "organization", "Company name", 150, false),
-    field("Business email", "email", "email", "email", "you@company.com", 254, true),
-    field("Phone number", "phone", "tel", "tel", "+91 00000 00000", 30, false),
-    h("label", { className: "bizWide" }, "Service required",
-      h("select", { name: "service" }, option("", "Select a service"), services.map(s => option(s)))),
+    field(general ? "Email address" : "Business email", "email", "email", "email", general ? "Your email address" : "Your work email", 254, true),
+    field("Phone number", "phone", "tel", "tel", "Your phone number", 30, false),
+    general ? h("input",{type:"hidden",name:"service",value:"Other"}) :
+      h("label", { className: "bizWide" }, "Service of interest",
+        h("select", { name: "service" }, option("", "Select a service"), services.map(s => option(s)))),
     h("label", { className: "bizWide" }, "Message", required(),
       h("textarea", { name: "message", required: true, maxlength: 2000, rows: 4,
-        placeholder: "Tell us about your project, team or timeline…" },
+        placeholder: general ? "How can we help you?" : "Tell us about your project, team or timeline…" },
         topic && !service ? "I’m interested in " + topic + ". " : "")),
     h("label", { className: "bizTrap", "aria-hidden": true }, "Leave empty",
       h("input", { name: "website", autocomplete: "off", tabIndex: -1 })),
     h("label", { className: "bizConsent bizWide" },
       h("input", { type: "checkbox", name: "consent", required: true }),
-      h("span", null, "I agree to Securespunk storing my details and contacting me about this enquiry.", required())),
-    send);
-  const form = h("form", { id: "enquiry", className: "bizForm", "aria-labelledby": "bizHeading" },
-    h("h2", { id: "bizHeading" }, "Business enquiry"),
+      h("span", null, general ? "I agree to Securespunk storing my details and contacting me about my message." : "I agree to Securespunk storing my details and contacting me about this enquiry.", required())),
+    challenge.element, send);
+  const form = h("form", { className: "bizForm", "aria-labelledby": "bizHeading" },
+    h("h2", { id: "bizHeading" }, general ? "Send us a message" : "Business enquiry"),
     h("p", null, "Fields marked", required(), " are required."),
     fields, status);
+  const editor = h("div",{className:"hireForm"},form);
+  const panel = h("section",{id:"enquiry",className:"applyPanel bizSubmitPanel"},editor);
+  let flight;
   const get = key => form.elements.namedItem(key);
   function validate(control) {
     const value = control.value.trim();
@@ -173,7 +104,7 @@ function businessForm() {
   }
   let enquiryId, sending = false;
   form.oninput = e => {
-    validate(e.target);
+    if (e.target.name && typeof e.target.setCustomValidity === "function") validate(e.target);
     if (!enquiryId) status.replaceChildren();
   };
   function report(message, kind) {
@@ -185,22 +116,30 @@ function businessForm() {
     if (sending) return;
     for (const control of fields.elements)
       if (control.name) validate(control);
-    if (!form.reportValidity()) return;
+    if (!form.reportValidity()) {
+      flight?.close();
+      return;
+    }
     if (get("website").value || typeof BUSINESS_CONFIG === "undefined" ||
         !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(BUSINESS_CONFIG.scriptURL) ||
         !globalThis.crypto?.randomUUID) {
       report("This form is unavailable. Please email our team directly.", "error");
       return;
     }
+    const turnstileToken = challenge.token();
+    if (!turnstileToken) { flight?.close(); report("Complete security verification before sending.", "error"); return; }
     enquiryId ||= crypto.randomUUID();
-    const data = { enquiryId, consent: get("consent").checked, website: "" };
+    const data = { enquiryId, turnstileToken, consent: get("consent").checked, website: "" };
     for (const key of ["fullName", "company", "email", "phone", "service", "message"])
       data[key] = get(key).value.trim();
 
     sending = fields.disabled = true;
+    challenge.setBusy(true);
     send.setAttribute("aria-busy", "true");
-    send.replaceChildren("Sending enquiry…");
+    send.replaceChildren(general ? "Sending message…" : "Sending enquiry…");
     report("Sending your message…", "busy");
+    flight ??= careerFlight(panel,editor,()=>form.requestSubmit(),()=>status.focus({preventScroll:true}),mode);
+    flight.begin();
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 45000);
     try {
@@ -211,40 +150,45 @@ function businessForm() {
       });
       const result = await response.json();
       if (result?.ok === false) {
-        report("Your enquiry was declined. Check the fields and try again or email us.", "error");
+        report((general ? "Your message" : "Your enquiry") + " was declined. Check the fields and try again or email us.", "error");
+        flight.finish(false,enquiryId,status.textContent);
       } else {
         if (!response.ok || result?.ok !== true || result.enquiryId !== enquiryId)
           throw new Error("Unconfirmed");
-        report("Thank you! We received your enquiry. Reference: " + enquiryId, "success");
+        report("Thank you! We received your " + (general ? "message" : "enquiry") + ". Reference: " + enquiryId, "success");
+        flight.finish(true,enquiryId);
         enquiryId = null;
         form.reset();
-        get("service").value = get("message").value = "";
+        get("service").value = general ? "Other" : "";
+        get("message").value = "";
       }
     } catch {
       report("We couldn’t confirm delivery. Retry here with the same reference: " + enquiryId, "error");
+      flight.finish(false,enquiryId,status.textContent);
     } finally {
       clearTimeout(timeout);
       sending = fields.disabled = false;
+      challenge.reset();
+      challenge.setBusy(false);
       send.removeAttribute("aria-busy");
-      send.replaceChildren(enquiryId ? "Retry enquiry" : "Send enquiry", h(ArrowRight, { size: 19 }));
-      status.focus({ preventScroll: true });
-      if (status.isConnected) status.scrollIntoView({ block: "nearest" });
+      send.replaceChildren(enquiryId ? retryText : submitText, h(ArrowRight, { size: 19 }));
+      if (!flight || !panel.classList.contains("showFlight")) {
+        status.focus({preventScroll:true});
+        if (status.isConnected) status.scrollIntoView({block:"nearest"});
+      }
     }
   };
-  return form;
+  return panel;
 }
 
 function contactView(item) {
   const f = item.fields;
-  const email = brand.salesEmail || brand.businessEmail || brand.email;
-  const phone = brand.salesPhone || brand.phone;
+  const email = brand.email;
+  const phone = brand.phone;
   const detail = (icon, caption, value, href) =>
     h("div", { className: "bizDetail" }, h("div", null, icon),
       h("div", null, h("b", null, caption),
         href ? h("a", { href }, value) : h("span", null, value)));
-  const mail = h("svg", { width: 21, height: 21, viewBox: "0 0 24 24", fill: "none",
-    stroke: "currentColor", strokeWidth: 1.8, "aria-hidden": true },
-    h("path", { d: "M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 6l10 7 10-7" }));
   const title = f.title === "Let’s Start a Conversation"
     ? frag(h("span", null, "Let’s Start a "), h("span", null, "Conversation"))
     : f.title;
@@ -255,9 +199,9 @@ function contactView(item) {
           h("small", null, "Contact us"),
           h("h1", null, title), p(f.body),
           f.image && h("img", { className: "featureImage", src: f.image, alt: f.title }),
-          h("div", { id: "office" }, detail(mail, "Email", email, "mailto:" + email),
-          detail(h(Phone, { size: 20 }), phone ? "Mobile" : "Mobile · sample number",
-            phone || (typeof BUSINESS_CONFIG === "undefined" ? "Unavailable" : BUSINESS_CONFIG.examplePhone), phone && "tel:" + phone),
+          h("div", { id: "office" }, detail(h(letterIcon), "General enquiries", email, "mailto:" + email),
+          detail(h(Users, { size: 21 }), "Careers", brand.careersEmail, "mailto:" + brand.careersEmail),
+          phone && detail(h(Phone, { size: 20 }), "Phone", phone, phoneHref(phone)),
           detail(h(Building2, { size: 21 }), "Office", brand.location, brand.map)),
           h("div", { className: "bizLinks" },
             brand.social && h("a", { href: brand.social }, "LinkedIn", h(ArrowUpRight, { size: 16 })),

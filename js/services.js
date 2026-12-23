@@ -11,7 +11,7 @@ function IAM(step = 0, previous = 0) {
   const box = h(
     "div",
     { className: "panel dark" },
-    h("small", null, "Fictional example · Mira / E104"),
+    h("small", null, "Employee access lifecycle"),
     IdentityScene(step, previous),
     h(
       "div",

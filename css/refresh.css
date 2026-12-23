@@ -1,0 +1,164 @@
+/* Securespunk service, careers and enquiry refresh */
+.refreshHero{background:radial-gradient(ellipse at 88% 15%,#12694e80,transparent 53%),linear-gradient(125deg,#092839,#104c52);color:#fff;padding:clamp(45px,6.3vw,100px) 0;overflow:hidden}
+.refreshHeroGrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,100px);align-items:center}
+.refreshHero h1{font-size:clamp(42px,4.7vw,72px);line-height:1.05;letter-spacing:-.046em;color:white;margin:15px 0 23px;max-width:16ch;text-wrap:balance}
+.refreshHero small{color:#a5f3c5;letter-spacing:.12em;font-weight:800}
+.refreshHero p{color:#d7ebea;font-size:clamp(17px,1.35vw,21px);line-height:1.72;max-width:60ch;margin:0 0 28px}
+.refreshHero .btn{background:#008b56;color:white;border:1px solid #76d7a16b}
+.refreshHero .btn.outline{background:transparent;color:white;border:1px solid #b2ded5}
+.refreshHero .btn:hover{background:#006d47}
+.refreshHero .actions{gap:12px;flex-wrap:wrap}
+.staffVisual,.contactHeroVisual,.careerHeroVisual,.techHeroVisual{min-width:0;background:#ffffff0d;border:1px solid #b8f3d63d;border-radius:25px;padding:clamp(20px,3vw,40px);position:relative;box-shadow:0 25px 60px #021b3233}
+.staffHub{display:grid;justify-items:center;gap:13px;padding:20px;color:#e3fff1;font-size:21px;text-align:center}
+.staffHub svg{box-sizing:content-box;background:#0b9961;border:1px solid #8aefc4;border-radius:20px;padding:18px;box-shadow:0 9px 35px #008c5c55}
+.staffNodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;padding-top:25px;position:relative}
+.staffNodes::before{content:"";position:absolute;top:7px;left:16%;right:16%;border-top:1px solid #88d8bf}
+.staffNodes>div{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;font-size:12px;font-weight:750;color:#e6faf7;background:#0b3644;border:1px solid #459a8c;border-radius:12px;padding:17px 6px}
+.staffNodes>div::before{content:"";position:absolute;top:-19px;left:50%;height:18px;border-left:1px solid #88d8bf}
+.staffNodes svg,.staffFoot svg{color:#99e6b8}
+.staffFoot{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:20px;color:#d6eae8;font-size:13px}
+.refreshContent{padding-block:clamp(42px,5vw,76px)}
+.refreshSection{margin-bottom:clamp(42px,5vw,76px)}
+.refreshHeading{max-width:800px;margin:0 0 26px}
+.refreshHeading h2,.refreshCTA h2{font-size:clamp(27px,3.05vw,43px);line-height:1.17;letter-spacing:-.04em;margin:0 0 12px}
+.refreshHeading p{color:var(--muted,#526774);line-height:1.7;font-size:17px;margin:0}
+.offerGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.offerCard{background:var(--card,#fff);border:1px solid var(--line,#d5e3e0);border-radius:18px;padding:clamp(20px,2vw,30px);display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:12px;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease}
+.offerCard:hover{transform:translateY(-4px);border-color:#0b8a5c;box-shadow:0 13px 32px #0b755f12}
+.offerIcon{display:inline-grid;place-items:center;background:#e4f6ed;color:#007b50;width:56px;height:56px;border-radius:14px;flex:none}
+.offerCard h3,.staffDetail h3{font-size:clamp(19px,1.6vw,24px);margin:0;line-height:1.2;letter-spacing:-.025em}
+.offerCard p,.staffDetail p{line-height:1.65;font-size:15px;margin:0;color:var(--muted,#486174)}
+.offerLink{display:inline-flex;align-items:center;gap:8px;color:var(--green,#007b50);font-weight:800;margin-top:auto;padding-top:9px;font-size:14px;text-decoration:none}
+.offerLink:hover{text-decoration:underline}
+.refreshProcess{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px;padding:0;list-style:none;margin:0}
+.refreshProcess li{border-top:2px solid #0a8a58;background:var(--card,#fff);border-radius:0 0 14px 14px;box-shadow:0 3px 20px #093d3f0a;padding:22px 20px}
+.stepDot{font-size:13px;font-weight:800;letter-spacing:.1em;color:var(--green,#007b50);display:inline-block;margin-bottom:14px}
+.refreshProcess h3{font-size:20px;margin:0 0 8px}.refreshProcess p{margin:0;line-height:1.6;font-size:15px}
+.refreshCTA{padding:clamp(24px,4vw,50px);display:flex;align-items:center;justify-content:space-between;gap:24px;border-radius:20px;background:linear-gradient(120deg,#e5f6ef,#e4f0f1);border:1px solid #b9ded0}
+.refreshCTA p{margin:0;line-height:1.6}.refreshCTA .btn{flex:none}
+.staffExplorer{border:1px solid var(--line);border-radius:20px;overflow:hidden;background:var(--card,#fff)}
+.staffTabs{padding:12px;display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);background:#e8f5ee}
+.staffTabs button{display:flex;align-items:center;gap:8px;border:1px solid transparent;padding:12px 13px;border-radius:10px;background:transparent;color:#234956;font-size:14px;font-weight:800}
+.staffTabs button[aria-pressed=true]{background:#007b50;color:#fff;box-shadow:0 4px 12px #006a4b21}
+.staffDetail{padding:clamp(20px,4vw,44px);display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.staffDetail p{margin:12px 0 20px;max-width:75ch;font-size:17px}
+.staffTags{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.staffTags span{background:#e6f5ef;color:#085d43;border-radius:7px;padding:8px 12px;font-size:13px;font-weight:750}
+.techHeroVisual{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.techHeroVisual>div{display:flex;flex-direction:column;gap:8px;background:#0c3341;border:1px solid #408b86;border-radius:14px;padding:17px;min-width:0}
+.techHeroVisual .offerIcon{width:43px;height:43px;background:#176853;color:#b5f4d0}
+.techHeroVisual strong{color:#f1fffa;line-height:1.3}.techHeroVisual span{color:#b0d9ce;font-size:13px}
+.techExplorer .techCard{transition:transform .2s,box-shadow .2s;border-radius:16px}
+.techExplorer .techCard:hover{transform:translateY(-3px);box-shadow:0 12px 25px #146b4a18}
+.contactHeroVisual{display:grid;justify-items:center;gap:18px;color:#edfef9;text-align:center}
+.contactHeroVisual>svg{color:#9debc2;filter:drop-shadow(0 12px 24px #004831)}
+.contactHeroVisual strong{font-size:23px}
+.contactHeroVisual>div{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.contactHeroVisual span,.careerRoles span{display:flex;align-items:center;justify-content:center;gap:8px;background:#0a3544;padding:13px 8px;border:1px solid #488c83;border-radius:11px;color:#e4f9f0;font-size:14px;font-weight:750}
+.bizInfo h2{font-size:clamp(29px,3.4vw,48px);letter-spacing:-.04em;margin:0 0 16px}
+.bizInfo>p{margin-bottom:24px}
+.bizGrid{align-items:start}
+.bizSubmitPanel{--row-space:16px;min-width:0;scroll-margin-top:106px}
+.bizSubmitPanel .bizForm{box-shadow:none;border:none;border-radius:0}
+.bizSubmitPanel>.hireFlight{grid-area:1/1}
+.bizSubmitPanel .airStage{min-height:245px}
+.bizSubmitPanel .hireForm{padding:0}
+.bizSubmitPanel .hireFlight .airCopy{padding-top:32px}
+.salesContactBand{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:22px}
+.salesContactBand .refreshCTA{display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.careerHeroVisual .applicationArt{background:transparent;margin:0;max-width:none;min-height:160px}
+.careerRoles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+body[data-slug=careers]:not(.admin) main{padding-top:0}
+.careerContent{padding-bottom:0}
+.careerContent .refreshSection{margin-bottom:38px}
+.hire .hireIntro h1{font-size:clamp(34px,3.7vw,56px)}
+.hire #apply{scroll-margin-top:105px}
+.night .refreshCTA{background:#103a43;border-color:#3d756c}
+.night .offerCard,.night .staffExplorer,.night .refreshProcess li{background:#102f3e}
+.night .staffTabs{background:#123b46}.night .staffTabs button:not([aria-pressed=true]){color:#d2e6e0}
+.night .offerIcon,.night .staffTags span{background:#174c45;color:#a9f2cd}
+@keyframes staffFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(prefers-reduced-motion:no-preference){.staffHub svg,.contactHeroVisual>svg{animation:staffFloat 4s ease-in-out infinite}}
+@media(max-width:1000px){.offerGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.refreshHeroGrid{gap:32px}.refreshHero h1{font-size:clamp(37px,5.5vw,55px)}}
+@media(max-width:760px){.refreshHeroGrid,.salesContactBand{grid-template-columns:1fr}.refreshHero h1{max-width:none}.refreshHero{padding:42px 0}.refreshCTA{align-items:flex-start;flex-direction:column}.refreshCTA .btn{white-space:normal}.refreshContent{padding-block:38px}.staffVisual,.contactHeroVisual,.careerHeroVisual,.techHeroVisual{max-width:590px;width:100%}.bizInfo h2{margin:0}.bizGrid .bizInfo{display:flex;flex-direction:column}.bizGrid .bizLinks{margin-top:16px}}
+@media(max-width:540px){.offerGrid{grid-template-columns:1fr}.staffDetail{grid-template-columns:1fr}.staffTabs{display:grid;grid-template-columns:1fr 1fr}.staffTabs button{font-size:12px;justify-content:flex-start;padding:10px 8px}.staffNodes>div{font-size:11px}.refreshHero h1{font-size:clamp(34px,9vw,43px)}.refreshHero .actions .btn{width:100%;justify-content:center}.bizSubmitPanel .bizForm{padding:22px 15px}.bizSubmitPanel .airStage{min-height:220px}}
+@media(prefers-reduced-motion:reduce){.offerCard,.techExplorer .techCard{transition:none}.offerCard:hover,.techExplorer .techCard:hover{transform:none}}
+
+
+.platformFocus{background:#ffffff0d;border:1px solid #b8f3d63d;border-radius:25px;padding:clamp(24px,4vw,48px);display:grid;justify-items:start;gap:12px;color:white}
+.platformFocus h2{font-size:clamp(24px,3vw,39px);margin:0;color:white;line-height:1.2}
+.platformFocus>span{color:#b6edcc;font-size:15px;font-weight:700}
+.platformFocus .staffTags{margin:7px 0 0}
+.platformFocus .staffTags span{background:#0c3745;color:#d6f7e6;border:1px solid #408b86}
+.contextPanel{display:flex;align-items:flex-start;gap:20px;padding:24px;background:#eaf6f0;border:1px solid #c8e6d8;border-radius:16px}
+.contextPanel p{font-size:17px;line-height:1.7;margin:0}
+.night .contextPanel{background:#133b40;border-color:#3b6e61}
+.careerApplyTitle{font-size:clamp(32px,3.7vw,54px);line-height:1.1;letter-spacing:-.04em;margin:16px 0}
+.careerOpenings:empty{display:none}
+.refreshContent [id],.careerContent [id]{scroll-margin-top:110px}
+.contactHeroVisual a{display:flex;align-items:center;justify-content:center;gap:8px;background:#0a3544;padding:13px 8px;border:1px solid #488c83;border-radius:11px;color:#e4f9f0;font-size:14px;font-weight:750}
+.contactHeroVisual a:hover{background:#087a51;color:white}
+
+
+/* Securespunk light theme: align new views with the original site. */
+:root:not(.night) .refreshHero{
+  background:radial-gradient(ellipse at 80% 60%,#d6f5ec,transparent 51%),linear-gradient(108deg,#fcfefe 24%,#ecf8f7);
+  color:var(--ink);padding:clamp(38px,5.25vw,78px) 0;
+}
+:root:not(.night) .refreshHero h1{color:var(--ink)}
+:root:not(.night) .refreshHero small{color:var(--green)}
+:root:not(.night) .refreshHero p{color:#496174}
+:root:not(.night) .refreshHero .btn{background:#007d48;color:#fff;border:1px solid #007d48}
+:root:not(.night) .refreshHero .btn.outline{color:var(--ink);background:#fff;border-color:#315363}
+:root:not(.night) .refreshHero .btn:hover{background:#00643d;color:#fff;border-color:#00643d}
+:root:not(.night) :is(.staffVisual,.careerHeroVisual,.techHeroVisual,.platformFocus,.contactHeroVisual){
+  background:linear-gradient(145deg,#ffffffed,#f0faf5);border:1px solid #c9e3da;
+  box-shadow:0 20px 54px #0a5c4710;color:var(--ink);
+}
+:root:not(.night) .staffHub{color:var(--ink)}
+:root:not(.night) .staffHub svg{background:#e1f5ea;color:#007d48;border:1px solid #b4e3ca;box-shadow:0 9px 24px #007c4820}
+:root:not(.night) .staffNodes::before,:root:not(.night) .staffNodes>div::before{border-color:#85caba}
+:root:not(.night) .staffNodes>div{background:#f7fcfa;border-color:#c5e3da;color:var(--ink)}
+:root:not(.night) :is(.staffNodes svg,.staffFoot svg){color:#007d48}
+:root:not(.night) .staffFoot{color:#486174}
+:root:not(.night) .techHeroVisual>div{background:#fff;border-color:#c9e3da}
+:root:not(.night) .techHeroVisual .offerIcon{background:#e4f6ed;color:#007b50}
+:root:not(.night) .techHeroVisual strong{color:var(--ink)}
+:root:not(.night) .techHeroVisual span{color:#486174}
+:root:not(.night) :is(.careerRoles span,.contactHeroVisual a,.contactHeroVisual span){background:#f7fcfa;border:1px solid #c5e3da;color:#174537}
+:root:not(.night) .platformFocus h2{color:var(--ink)}
+:root:not(.night) .platformFocus>span{color:#007d48}
+:root:not(.night) .platformFocus .staffTags span{background:#e7f5ee;color:#075d40;border:1px solid #c5e3da}
+:root:not(.night) .contactHeroVisual>svg{color:#007d48;filter:none}
+/* First-screen contact and sales forms. Both retain the established form styling. */
+.contactStage .bizGrid{max-width:1280px;width:90%;gap:clamp(26px,5vw,80px);padding-block:clamp(32px,4.2vw,66px);align-items:start}
+.contactStage .bizInfo{padding:clamp(4px,2vw,24px) 0 0;min-width:0}
+.contactStage .bizInfo h1{font-size:clamp(39px,4.3vw,68px);letter-spacing:-.045em;line-height:1.06;margin:19px 0 22px;max-width:12ch;text-wrap:balance}
+.contactStage .contactAccent{display:block;color:var(--accent)}
+.contactStage .bizInfo>p{max-width:50ch;margin:0 0 26px;line-height:1.66}
+.contactStage .bizDetail{margin-block:16px}
+.contactStage .bizDetail>div:last-child{min-width:0}
+.contactStage .bizDetail :is(a,span){overflow-wrap:anywhere}
+.contactStage .bizLinks{margin-top:25px;gap:12px 22px}
+.contactStage .bizSubmitPanel{border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 48px #0a534810}
+.contactStage .bizForm{padding:clamp(24px,2.5vw,38px)}
+.contactStage .bizForm h2{font-size:clamp(26px,2.5vw,36px);line-height:1.17;letter-spacing:-.035em}
+.contactStage .bizForm textarea{min-height:110px;resize:vertical}
+.contactStage .bizForm .bizConsent span{font-size:13px}
+.salesServices{padding-bottom:8px}
+@media(max-width:880px){
+  .contactStage .bizGrid{max-width:650px;grid-template-columns:1fr;gap:24px;padding-block:32px}
+  .contactStage .bizGrid .bizInfo{display:contents}
+  .contactStage .bizInfo h1{font-size:clamp(36px,8.5vw,50px);max-width:100%;margin:0}
+  .contactStage .contactAccent{display:inline}
+  .contactStage .bizInfo>p{margin:0;max-width:none}
+  .contactStage .contactDetails,.contactStage .bizLinks{order:2;margin:0}
+  .contactStage .contactDetails{padding:18px;background:var(--card);border:1px solid var(--line);border-radius:15px}
+  .contactStage .bizDetail{margin:12px 0}
+}
+@media(max-width:540px){
+  .contactStage .bizForm{padding:22px 16px}
+  .contactStage .bizSubmitPanel{border-radius:15px}
+  .contactStage .bizGrid{width:92%;gap:18px}
+  .contactStage .bizInfo>p{font-size:16px}
+}

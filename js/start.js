@@ -42,19 +42,27 @@ function labelFor(text) {
     .replaceAll("Securespunk Technologies Private Limited", () => brand.legal)
     .replaceAll("Securespunk Technologies", () => brand.title);
 }
+const siteRoot = new URL(document.body.dataset.root || "./", location.href);
 function linkFor(path) {
   if (!path) return "";
-  if (path.startsWith("/"))
-    return "#" + (path === "/" ? "home" : path.slice(1));
-  if (path.startsWith("#")) return "#" + activePath + path;
+  if (path.startsWith("/")) {
+    const match = path.match(/^\/([^?#]*)(.*)$/);
+    const page = match[1].replace(/\/+$/, "");
+    const folder = page ? page + "/" : "";
+    return new URL(folder + (location.protocol === "file:" ? "index.html" : "") + match[2], siteRoot).href;
+  }
+  if (path.startsWith("#")) return location.href.split("#")[0] + path;
   return /^(https?:\/\/|mailto:|tel:)/i.test(path) ? path : "";
 }
 function asset(s) {
   if (!s) return "";
-  if (s.startsWith("photo:")) return pictures[s] || "";
+  if (s.startsWith("photo:")) {
+    const photo = pictures[s];
+    return photo ? new URL(photo, siteRoot).href : "";
+  }
   if (/^data:image\/(png|jpeg|webp);base64,/.test(s)) return s;
   return /^\/(?:team\/member-\d+\.(?:png|jpg)|logo\.jpg|favicon\.svg)$/.test(s)
-    ? "assets/images" + s
+    ? new URL("assets/images" + s, siteRoot).href
     : "";
 }
 // Each helper returns real DOM nodes. Text is always appended as plain text.

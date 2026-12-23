@@ -27,20 +27,14 @@ function syncContent() {
       ["About us", "/about", "Our story, values and offices"],
       ["Core Team", "/core-team", "Meet the people behind our work"],
       ["Technologies", "/technologies", "Identity and engineering tools"],
-      [
-        "Case studies",
-        group("CaseStudy").length
-          ? "/about#cases"
-          : "https://tullurinani.github.io/securespunk-site/case-studies",
-        "Explore our project work",
-      ],
+      ...(group("CaseStudy").length ? [["Case studies","/about#cases","Explore our project work"]] : []),
       ["Careers", "/careers", "Introduce yourself to our team"],
-      ["Contact sales", "/sales", "Staffing, training and development"],
+      ["Let’s Connect", "/sales", "Staffing, training and development"],
       ["Contact", "/contact-us", "Email, phone and office locations"],
       ["Our journey", "/about#journey"],
       ["Culture", "/about#culture"],
     ],
-    Services: [["All services", "/services"], ...destinations(services)],
+    Services: [["All services", "/services"], ...serviceOffers().map(([,title,body,href])=>[title,href,body])],
     Technologies: [["Platforms", "/technologies"], ...destinations(platforms)],
     Industries: practice.industries.map(([s]) => [
       s,
@@ -204,7 +198,7 @@ function Header() {
           ),
         ),
       ),
-      cta("Talk to Sales", "/sales"),
+      cta("Let's Connect", "/sales"),
     ),
   );
   const utility = h(
@@ -261,78 +255,35 @@ function Header() {
   }
   return header;
 }
-function Footer() {
-  const columns = {
-    Company: [
-      ["About Us", "/about"],
-      ["Core Team", "/core-team"],
-      ["Our journey", "/about#journey"],
-      ["Life at Securespunk", "/about#culture"],
-    ],
-    Services: nav.Services.slice(1),
-    Technologies: nav.Technologies.slice(1),
-    Resources: [
-      ["Insights", "/insights"],
-      ["Industries", "/industries"],
-      ["FAQs", "/faq"],
-      ["Sitemap", "/sitemap"],
-    ],
-    Connect: [
-      ["Contact Us", "/contact-us"],
-      ["Contact sales", "/sales"],
-      ["LinkedIn ↗", brand.social],
-      ["Careers", "/careers"],
-      ["Office location", "/contact-us#office"],
-    ],
-  };
-  return h(
-    "footer",
-    null,
-    h(
-      "div",
-      { className: "wrap" },
-      h("img", {
-        className: "logo",
-        src: brand.logo || "/logo.jpg",
-        alt: brand.title,
-      }),
-      p(brand.body),
-      h(
-        "div",
-        { className: "footgrid" },
-        Object.entries(columns).map(([title, links]) =>
-          h(
-            "div",
-            { key: title },
-            h("strong", null, title),
-            links.map(([s, path]) => h("a", { key: path, href: path }, s)),
-          ),
-        ),
-      ),
-      h(
-        "p",
-        null,
-        brand.copyright
-          .replaceAll("{year}", new Date().getFullYear())
-          .replaceAll("{legal}", brand.legal)
-          .replaceAll("{cin}", brand.cin),
-      ),
-      h(
-        "div",
-        { className: "actions" },
-        group("Page")
-          .filter((i) =>
-            [
-              "privacy",
-              "recruitment-privacy",
-              "cookies",
-              "terms",
-              "accessibility",
-            ].includes(i.slug),
-          )
-          .map((i) => h("a", { key: i.slug, href: url(i) }, i.fields.title)),
-      ),
-    ),
-  );
+// Keep public contact routes and dial links consistent across pages.
+function phoneHref(value) {
+  const compact = String(value).replace(/[^+0-9]/g, "");
+  return "tel:" + (/^\d{10}$/.test(compact) ? "+91" + compact : compact);
 }
-
+function letterIcon({size = 18} = {}) {
+  return h("svg", {width:size, height:size, viewBox:"0 0 24 24", fill:"none",
+    stroke:"currentColor", strokeWidth:1.8, strokeLinejoin:"round","aria-hidden":true},
+    h("path",{d:"M4 4.5h16q2 0 2 2v11q0 2-2 2H4q-2 0-2-2v-11q0-2 2-2ZM2 6l10 7 10-7"}));
+}
+function Footer() {
+  const links = [
+    ["FAQs", "/faq"], ["Privacy", "/privacy"], ["Recruitment privacy", "/recruitment-privacy"],
+    ["Terms", "/terms"], ["Cookies", "/cookies"], ["Accessibility", "/accessibility"], ["Sitemap", "/sitemap"],
+  ];
+  const copyright = brand.copyright.replaceAll("{year}",new Date().getFullYear())
+    .replaceAll("{legal}",brand.legal).replaceAll("{cin}",brand.cin);
+  return h("footer",{className:"siteFoot"},
+    h("div",{className:"wrap"},
+      h("div",{className:"footMain"},
+        h("a",{className:"footBrand",href:"/"},
+          h("img",{src:brand.favicon || "/favicon.svg",alt:"",width:36,height:36}),
+          brand.title),
+        h("div",{className:"footWays"},
+          h("a",{href:"mailto:"+brand.email},h(letterIcon),brand.email),
+          brand.phone && h("a",{href:phoneHref(brand.phone)},h(Phone,{size:17}),brand.phone),
+          brand.social && h("a",{href:brand.social},"LinkedIn", h(ArrowUpRight,{size:15}))),
+        Extras()),
+      h("div",{className:"footBase"},
+        h("span",null,copyright),
+        h("div",{className:"footLinks"}, links.map(([text,href])=>h("a",{href},text))))));
+}

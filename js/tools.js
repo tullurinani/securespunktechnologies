@@ -14,7 +14,7 @@ function Extras() {
     results = h("div", { "aria-live": "polite" });
   const panel = h(
     "section",
-    { className: "wrap panel" },
+    { className: "panel footSearch", id:"siteSearch" },
     h("h2", null, "How can we help?"),
     p("Search published information locally. Avoid personal details."),
     input,
@@ -42,8 +42,9 @@ function Extras() {
     document.documentElement.classList.toggle("night", dark);
     theme.replaceChildren(
       h(dark ? Sun : Moon),
-      dark ? "Light mode" : "Dark mode",
     );
+    theme.title = dark ? "Light mode" : "Dark mode";
+    theme.setAttribute("aria-label",theme.title);
   }
   paint();
   theme.onclick = () => {
@@ -57,7 +58,6 @@ function Extras() {
       { className: "wrap actions" },
       theme,
       help,
-      h("a", { href: "/cookies" }, "Privacy settings"),
     ),
   );
   help.onclick = () => {
@@ -65,7 +65,7 @@ function Extras() {
     help.setAttribute("aria-expanded", on);
     help.replaceChildren(h(on ? X : MessageCircle), "Ask Securespunk");
     if (on) {
-      box.append(panel);
+      box.closest(".footMain").after(panel);
       input.focus();
     } else panel.remove();
   };
@@ -116,6 +116,8 @@ function Extras() {
       .map(
         (s) =>
           ({
+            career: "careers",
+            hiring: "careers",
             jobs: "careers",
             job: "careers",
             apply: "careers",
@@ -164,7 +166,14 @@ function Extras() {
         ),
       ),
     );
-    if (q && !answers.length)
+    if (words.some(w => ["contact","phone","careers","recruitment","sales","hr"].includes(w))) {
+      const jobs = words.some(w=>["careers","hr","recruitment"].includes(w));
+      const email = jobs ? brand.careersEmail : brand.email;
+      results.prepend(h("p",null, jobs ? "Recruitment · " : "General enquiries · ",
+        h("a",{href:"mailto:"+email},email),
+        brand.phone && frag(" · ",h("a",{href:phoneHref(brand.phone)},brand.phone))));
+    }
+    if (q && !results.childElementCount)
       results.append(
         h(
           "p",

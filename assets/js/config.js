@@ -4,8 +4,9 @@ const CAREERS_CONFIG = {
 };
 
 // Business enquiries only. Replace with the company's Business /exec URL before launch.
-// A configured Sales Phone or Company Phone takes priority over this display-only example.
 const BUSINESS_CONFIG = {
-  scriptURL: "https://script.google.com/macros/s/AKfycbxGaWF17VUM3vVM_mrm_GZFAnb9Rql0vd-EGbfBxCiPgAE8AyAdL4VzLsXmBpHsMMui/exec",
-  examplePhone: "+91 00000 00000"
+  scriptURL: "https://script.google.com/macros/s/AKfycbxGaWF17VUM3vVM_mrm_GZFAnb9Rql0vd-EGbfBxCiPgAE8AyAdL4VzLsXmBpHsMMui/exec"
 };
+
+// Public widget key for localhost. Replace with the approved production widget key before deploying.
+const TURNSTILE_CONFIG = {siteKey:"0x4AAAAAAG-HjhBTMa9o1FJ7"};

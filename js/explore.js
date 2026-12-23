@@ -111,9 +111,7 @@ function businessCard() {
     h("small", null, "Sales enquiries"),
     h("h2", null, brand.salesContactName || "Contact sales"),
     p(
-      brand.salesEmail || brand.businessEmail
-        ? "Email your requirements or call us to discuss the next steps."
-        : "Our HR team can route your business enquiry to the right person.",
+      "Email your requirements or call us to discuss your project, team size and timeline.",
     ),
     h(
       "a",
@@ -121,8 +119,8 @@ function businessCard() {
       email,
       h(ArrowUpRight),
     ),
-    phone && h("a", { href: "tel:" + phone }, h(Phone), phone),
-    h("a", { href: "/contact-us#enquiry" }, "Send a business enquiry", h(ArrowRight)),
+    phone && h("a", { href: phoneHref(phone) }, h(Phone), phone),
+    h("a", { href: "/sales#enquiry" }, "Send a business enquiry", h(ArrowRight)),
     p(brand.location),
     h("a", { href: "/contact-us#office" }, "Office details", h(ArrowRight)),
   );
