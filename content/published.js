@@ -1,6 +1,5 @@
 const published = {
   "data": {
-    "format": "sst-offline-1",
     "entries": [
       {
         "kind": "Settings",
@@ -23,7 +22,11 @@ const published = {
           "mission": "",
           "vision": "",
           "primaryButtonLink": "/services",
-          "secondaryButtonLink": "/contact-us"
+          "secondaryButtonLink": "/contact-us",
+          "technologyLayout": "dropdown",
+          "salesContactName": "",
+          "salesPhone": "",
+          "salesEmail": ""
         },
         "id": "Settings-brand",
         "visible": true
@@ -74,8 +77,8 @@ const published = {
         "kind": "Page",
         "slug": "technologies",
         "fields": {
-          "title": "Specialized Expertise in Enterprise Identity Platforms",
-          "body": "Our identity security practice focuses on three enterprise platforms that help organizations manage identities, govern access and address compliance requirements.",
+          "title": "Identity & access technologies",
+          "body": "Explore platforms for identity governance, workforce access, privileged accounts, cloud permissions and customer sign-in.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -102,8 +105,8 @@ const published = {
         "kind": "Page",
         "slug": "careers",
         "fields": {
-          "title": "Build Your Career in Identity Security",
-          "body": "Develop practical skills in identity governance, work with specialized teams and prepare for client engagements.",
+          "title": "We're Hiring!",
+          "body": "At Securespunk Technologies, we are always looking for talented individuals who are passionate about technology, identity security and innovation. Explore opportunities to grow your career with us.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -173,7 +176,7 @@ const published = {
         "slug": "privacy",
         "fields": {
           "title": "Privacy Policy",
-          "body": "Email links open a draft in your email app. We receive your contact details and message when you send the email and use them to respond to your enquiry.",
+          "body": "When you submit a business enquiry, we store your details and message in Google Sheets so our team can respond. Please leave out passwords and confidential client data. Email links open a draft in your email app. We receive your contact details and message when you send the email and use them to respond to your enquiry.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -187,7 +190,7 @@ const published = {
         "slug": "recruitment-privacy",
         "fields": {
           "title": "Recruitment Privacy Notice",
-          "body": "When you email an application, our recruitment team receives your contact details, message and any attachments for review. This website does not store applications.",
+          "body": "When you submit an application, your contact details, work information, message and resume are sent to our recruitment team through Google Apps Script and stored in Google Sheets and Google Drive for recruitment review. To request a correction or deletion, contact our HR team.",
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
@@ -466,7 +469,8 @@ const published = {
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
-          "hiddenSections": []
+          "hiddenSections": [],
+          "domain": "Identity governance"
         },
         "id": "Technology-sailpoint-identityiq",
         "visible": true
@@ -496,7 +500,8 @@ const published = {
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
-          "hiddenSections": []
+          "hiddenSections": [],
+          "domain": "Identity governance"
         },
         "id": "Technology-sailpoint-isc",
         "visible": true
@@ -526,7 +531,8 @@ const published = {
           "image": "",
           "seoTitle": "",
           "seoDescription": "",
-          "hiddenSections": []
+          "hiddenSections": [],
+          "domain": "Identity governance"
         },
         "id": "Technology-saviynt",
         "visible": true
@@ -1025,23 +1031,13 @@ const published = {
           "Next stage": "Next stage",
           "What are you looking to do?": "What are you looking to do?",
           "Securespunk Technologies": "Securespunk Technologies",
-          "Meet the team": "Meet the team"
+          "Meet the team": "Meet the team",
+          "Talk to Sales": "Talk to Sales",
+          "Explore all technologies": "Explore all technologies",
+          "Sales enquiries": "Sales enquiries",
+          "Contact sales": "Contact sales"
         },
         "id": "Labels-labels",
-        "visible": true
-      },
-      {
-        "kind": "Checklist",
-        "slug": "review",
-        "fields": {
-          "notes": "Review approvals before publication.",
-          "branding": false,
-          "contacts": false,
-          "replaceAllSamples": false,
-          "linksChecked": false,
-          "contentApproved": false
-        },
-        "id": "Checklist-review",
         "visible": true
       },
       {
@@ -1350,8 +1346,8 @@ const published = {
         "fields": {
           "area": "statistics",
           "number": "",
-          "title": "03",
-          "body": "Core identity platforms"
+          "title": "IAM",
+          "body": "Identity & access management"
         },
         "id": "Sections-statistics-1",
         "visible": true
@@ -1374,8 +1370,8 @@ const published = {
         "fields": {
           "area": "statistics",
           "number": "",
-          "title": "IAM",
-          "body": "Primary practice"
+          "title": "Training",
+          "body": "Corporate learning"
         },
         "id": "Sections-statistics-3",
         "visible": true
@@ -2081,14 +2077,323 @@ const published = {
           "portrait": "",
           "isSample": true
         }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-okta",
+        "slug": "okta",
+        "visible": true,
+        "fields": {
+          "title": "Okta",
+          "domain": "Workforce access",
+          "short": "Okta",
+          "body": "Give employees a single sign-on experience across cloud and on-premises applications.",
+          "problem": "Employees juggle separate passwords and sign-in policies across applications.",
+          "capabilities": [
+            "Single sign-on",
+            "Adaptive MFA",
+            "Lifecycle management"
+          ],
+          "implementation": "Pilot sign-in policies with one business group before expanding access.",
+          "integration": "Connect the directory and configure applications through SAML or OpenID Connect.",
+          "example": "When a new analyst joins Finance, group membership makes approved apps available in their dashboard.",
+          "source": "https://www.okta.com/products/single-sign-on/",
+          "question": "What should we prepare for a Okta project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Pilot sign-in policies with one business group before expanding access.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-entra-id",
+        "slug": "entra-id",
+        "visible": true,
+        "fields": {
+          "title": "Microsoft Entra ID",
+          "domain": "Workforce access",
+          "short": "Microsoft Entra ID",
+          "body": "Manage sign-in across Microsoft 365, cloud applications and hybrid environments.",
+          "problem": "A sign-in from an unmanaged device may need stronger checks than one from a company laptop.",
+          "capabilities": [
+            "Conditional Access",
+            "Multifactor authentication",
+            "Enterprise applications"
+          ],
+          "implementation": "Evaluate policies in report-only mode before enforcing them.",
+          "integration": "Connect enterprise applications and map groups to application roles.",
+          "example": "A remote employee completes a stronger sign-in check before opening a sensitive application.",
+          "source": "https://learn.microsoft.com/en-us/entra/identity/conditional-access/overview",
+          "question": "What should we prepare for a Microsoft Entra ID project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Evaluate policies in report-only mode before enforcing them.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-pingfederate",
+        "slug": "pingfederate",
+        "visible": true,
+        "fields": {
+          "title": "PingFederate",
+          "domain": "Workforce access",
+          "short": "PingFederate",
+          "body": "Connect applications and partner identities through federated single sign-on.",
+          "problem": "A partner needs access without another set of passwords to manage.",
+          "capabilities": [
+            "Federation",
+            "SAML",
+            "OpenID Connect",
+            "OAuth 2.0"
+          ],
+          "implementation": "Define the trust relationship and agree on identity attributes with the partner.",
+          "integration": "Exchange federation metadata and map claims to application permissions.",
+          "example": "A partner signs in through their employer and reaches the supplier portal with the agreed role.",
+          "source": "https://docs.pingidentity.com/pingfederate/",
+          "question": "What should we prepare for a PingFederate project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Define the trust relationship and agree on identity attributes with the partner.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-duo",
+        "slug": "duo",
+        "visible": true,
+        "fields": {
+          "title": "Cisco Duo",
+          "domain": "Workforce access",
+          "short": "Cisco Duo",
+          "body": "Check user identity and device health before granting access.",
+          "problem": "A password alone provides little information about the device trying to connect.",
+          "capabilities": [
+            "Multifactor authentication",
+            "Device health",
+            "Access policies"
+          ],
+          "implementation": "Plan enrolment, recovery and device requirements with the support team.",
+          "integration": "Integrate a VPN or web application with Duo authentication.",
+          "example": "An engineer signs in to a VPN and confirms the request on a registered device.",
+          "source": "https://duo.com/about/duo-security-explainer",
+          "question": "What should we prepare for a Cisco Duo project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Plan enrolment, recovery and device requirements with the support team.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-oracle-access-governance",
+        "slug": "oracle-access-governance",
+        "visible": true,
+        "fields": {
+          "title": "Oracle Access Governance",
+          "domain": "Identity governance",
+          "short": "Oracle Access Governance",
+          "body": "Review access across enterprise applications and cloud resources.",
+          "problem": "Reviewers need a clear view of who holds sensitive permissions.",
+          "capabilities": [
+            "Access reviews",
+            "Identity analytics",
+            "Access certification"
+          ],
+          "implementation": "Identify high-risk permissions and assign accountable reviewers.",
+          "integration": "Connect identity and application data to review campaigns.",
+          "example": "A manager reviews access after a transfer and flags an obsolete finance role for removal.",
+          "source": "https://www.oracle.com/security/cloud-security/access-governance/",
+          "question": "What should we prepare for a Oracle Access Governance project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Identify high-risk permissions and assign accountable reviewers.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-cyberark",
+        "slug": "cyberark",
+        "visible": true,
+        "fields": {
+          "title": "CyberArk",
+          "domain": "Privileged & cloud access",
+          "short": "CyberArk",
+          "body": "Protect administrative credentials and monitor privileged sessions.",
+          "problem": "Shared administrator passwords make sensitive activity difficult to attribute.",
+          "capabilities": [
+            "Credential vaulting",
+            "Password rotation",
+            "Session monitoring"
+          ],
+          "implementation": "Inventory privileged accounts and agree on access approvals and rotation schedules.",
+          "integration": "Connect target systems to a vault and route privileged sessions through controlled access.",
+          "example": "A support engineer opens an approved session without handling a shared password.",
+          "source": "https://www.cyberark.com/products/privileged-access-manager/",
+          "question": "What should we prepare for a CyberArk project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Inventory privileged accounts and agree on access approvals and rotation schedules.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-aws-iam",
+        "slug": "aws-iam",
+        "visible": true,
+        "fields": {
+          "title": "AWS IAM",
+          "domain": "Privileged & cloud access",
+          "short": "AWS IAM",
+          "body": "Define which cloud resources people and workloads can use.",
+          "problem": "A workload needs limited access to data without permanent credentials in its code.",
+          "capabilities": [
+            "IAM roles",
+            "Permission policies",
+            "Temporary credentials"
+          ],
+          "implementation": "Map required actions to resources and test the resulting permissions.",
+          "integration": "Configure role trust and permissions for the relevant cloud service.",
+          "example": "A processing job assumes a role that can read only its designated storage location.",
+          "source": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+          "question": "What should we prepare for a AWS IAM project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Map required actions to resources and test the resulting permissions.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-auth0",
+        "slug": "auth0",
+        "visible": true,
+        "fields": {
+          "title": "Auth0",
+          "domain": "Customer identity",
+          "short": "Auth0",
+          "body": "Add sign-up and secure login to customer-facing websites and applications.",
+          "problem": "Customers need a consistent login experience across mobile and web channels.",
+          "capabilities": [
+            "Universal Login",
+            "Social login",
+            "Multifactor authentication"
+          ],
+          "implementation": "Design registration, recovery and verification around the customer journey.",
+          "integration": "Connect the application through OpenID Connect and configure allowed callback URLs.",
+          "example": "A returning customer uses the same account on the website and mobile app.",
+          "source": "https://auth0.com/faq",
+          "question": "What should we prepare for a Auth0 project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Design registration, recovery and verification around the customer journey.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Technology",
+        "id": "Technology-keycloak",
+        "slug": "keycloak",
+        "visible": true,
+        "fields": {
+          "title": "Keycloak",
+          "domain": "Customer identity",
+          "short": "Keycloak",
+          "body": "Connect applications to an open-source identity provider for shared login.",
+          "problem": "Separate application login systems create duplicate accounts and inconsistent access.",
+          "capabilities": [
+            "Single sign-on",
+            "Identity brokering",
+            "User federation"
+          ],
+          "implementation": "Define realms, clients and role mappings for each environment.",
+          "integration": "Connect an existing directory and configure client applications using OIDC or SAML.",
+          "example": "A user signs in once and opens a second authorized portal without another password prompt.",
+          "source": "https://www.keycloak.org/",
+          "question": "What should we prepare for a Keycloak project?",
+          "answer": "Share the applications involved, the users who need access and one workflow you want to improve. Define realms, clients and role mappings for each environment.",
+          "seoTitle": "",
+          "seoDescription": "",
+          "image": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Page",
+        "slug": "sales",
+        "id": "Page-sales",
+        "visible": true,
+        "fields": {
+          "title": "Talk to our sales team",
+          "body": "Tell us which skills, training or application your organisation needs. We’ll help you define the scope and discuss availability.",
+          "image": "",
+          "seoTitle": "",
+          "seoDescription": "",
+          "hiddenSections": []
+        }
+      },
+      {
+        "kind": "Block",
+        "id": "Block-sales-0",
+        "slug": "sales-0",
+        "visible": true,
+        "fields": {
+          "page": "sales",
+          "title": "IAM professionals on request",
+          "body": "Request developers, architects, consultants or support engineers for your IAM project. Include the platform, experience level, headcount, location and start date. We’ll confirm suitable profiles and availability.",
+          "image": ""
+        }
+      },
+      {
+        "kind": "Block",
+        "id": "Block-sales-1",
+        "slug": "sales-1",
+        "visible": true,
+        "fields": {
+          "page": "sales",
+          "title": "Corporate IAM training",
+          "body": "Plan hands-on training for your team across identity governance, SSO, MFA, privileged access and cloud identity. Share your preferred platform, team size, current skill level and learning goals.",
+          "image": ""
+        }
+      },
+      {
+        "kind": "Block",
+        "id": "Block-sales-2",
+        "slug": "sales-2",
+        "visible": true,
+        "fields": {
+          "page": "sales",
+          "title": "Application development",
+          "body": "Build a business application, connect existing systems or add secure sign-in to a portal. Tell us about your users, workflows, integrations and delivery timeline.",
+          "image": ""
+        }
+      },
+      {
+        "kind": "Block",
+        "id": "Block-sales-3",
+        "slug": "sales-3",
+        "visible": true,
+        "fields": {
+          "page": "sales",
+          "title": "IAM implementation & support",
+          "body": "Plan application onboarding, provisioning, access reviews or ongoing support. Share the systems in scope and the access problems your team wants to solve.",
+          "image": ""
+        }
       }
-    ],
-    "log": [
-      "12/22/2026, 12:45:37 PM · Restored original content"
-    ],
-    "history": {},
-    "drafts": {},
-    "theme": "light"
+    ]
   },
   "files": {}
-}
+};

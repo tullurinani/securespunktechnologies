@@ -35,6 +35,7 @@ function syncContent() {
         "Explore our project work",
       ],
       ["Careers", "/careers", "Introduce yourself to our team"],
+      ["Contact sales", "/sales", "Staffing, training and development"],
       ["Contact", "/contact-us", "Email, phone and office locations"],
       ["Our journey", "/about#journey"],
       ["Culture", "/about#culture"],
@@ -45,11 +46,6 @@ function syncContent() {
       s,
       "/industries?sector=" + encodeURIComponent(s),
     ]),
-    Careers: [
-      ["Explore careers", "/careers"],
-      ["Learning", "/careers#learning"],
-      ["Apply", "/careers#apply"],
-    ],
     Insights: [
       ["All insights", "/insights"],
       ...categories.map((c) => [
@@ -57,18 +53,15 @@ function syncContent() {
         "/insights?category=" + encodeURIComponent(c),
       ]),
     ],
-    "Contact Us": [
-      ["Contact us", "/contact-us"],
-      ["Our office", "/contact-us#office"],
-      ["Request professionals", "/services/workforce-solutions#request"],
-    ],
   };
 }
 function Header() {
   let mobile = false;
+  let leaveTimer;
   function set(name) {
+    clearTimeout(leaveTimer);
     header.querySelectorAll(".dropdown").forEach((el, i) => {
-      const open = Object.keys(nav)[i] === name;
+      const open = el.dataset.menu === name;
       el.firstChild.setAttribute("aria-expanded", open);
       el.lastChild.hidden = !open;
     });
@@ -139,11 +132,20 @@ function Header() {
             {
               className: "dropdown",
               key: name,
+              "data-menu": name,
               onPointerEnter: (e) => {
-                if (e.pointerType === "mouse" && !mobile) set(name);
+                if (
+                  e.pointerType === "mouse" &&
+                  !mobile
+                )
+                  set(name);
               },
               onPointerLeave: (e) => {
-                if (e.pointerType === "mouse" && !mobile) set("");
+                if (
+                  e.pointerType === "mouse" &&
+                  !mobile
+                )
+                  leaveTimer = setTimeout(() => set(""), 180);
               },
             },
             h(
@@ -153,7 +155,7 @@ function Header() {
                 onClick: (e) =>
                   set(
                     e.currentTarget.getAttribute("aria-expanded") === "true" &&
-                      (!e.detail || mobile)
+                      (!e.detail || mobile || e.pointerType === "touch")
                       ? ""
                       : name,
                   ),
@@ -202,9 +204,61 @@ function Header() {
           ),
         ),
       ),
-      cta("Let’s Talk", "/contact-us"),
+      cta("Talk to Sales", "/sales"),
     ),
   );
+  const utility = h(
+    "div",
+    { className: "utility" },
+    h(
+      "div",
+      { className: "wrap" },
+      [
+        ["Careers", "careers"],
+        ["Contact Us", "contact-us"],
+      ].map(([label, slug]) =>
+        h(
+          "a",
+          {
+            href: "/" + slug,
+            "aria-current": document.body.dataset.slug === slug ? "page" : null,
+            onClick: close,
+          },
+
+          label,
+        ),
+      ),
+    ),
+  );
+  header.querySelector("nav").append(utility);
+  const tech = header.querySelector("[data-menu=Technologies]");
+  if (brand.technologyLayout === "tabs") {
+    tech.replaceWith(
+      h(
+        "a",
+        {
+          href: "/technologies",
+          "aria-current":
+            document.body.dataset.kind === "Technology" ||
+            document.body.dataset.slug === "technologies"
+              ? "page"
+              : null,
+          onClick: close,
+        },
+        "Technologies",
+      ),
+    );
+  } else {
+    const panel = technologyMenu();
+    panel.hidden = true;
+    tech.lastChild.replaceWith(panel);
+
+    panel.onclick = (e) => {
+      if (e.target.closest("a")) close();
+    };
+    tech.firstChild.setAttribute("aria-controls", "platformMenu");
+    panel.id = "platformMenu";
+  }
   return header;
 }
 function Footer() {
@@ -225,6 +279,7 @@ function Footer() {
     ],
     Connect: [
       ["Contact Us", "/contact-us"],
+      ["Contact sales", "/sales"],
       ["LinkedIn ↗", brand.social],
       ["Careers", "/careers"],
       ["Office location", "/contact-us#office"],
@@ -280,3 +335,4 @@ function Footer() {
     ),
   );
 }
+

@@ -1,0 +1,416 @@
+header.mast {
+  padding: 0;
+  background: white;
+  z-index: 90;
+}
+.mast .wrap {
+  width: min(91%, 1420px);
+}
+.mast .barline {
+  min-height: 78px;
+}
+.mast .barline nav {
+  gap: clamp(13px, 1.45vw, 26px);
+}
+.mast .barline :is(nav > a, button, .btn) {
+  font-size: clamp(14px, 1.05vw, 16px);
+}
+.mast .barline .btn {
+  padding: 13px 19px;
+}
+.mast .barline .dropdown > button[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+.mast .barline .dropdown > button[aria-expanded="true"],
+.mast .barline nav > a[aria-current="page"] {
+  color: #007749;
+  box-shadow: inset 0 -2px #00985e;
+}
+.mast .barline nav > a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+}
+.mast .barline .techMenu {
+  position: absolute;
+  z-index: 10;
+  top: calc(100% - 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1080px, 96vw);
+  border: 1px solid #d9e7e4;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 20px 55px #062f4326;
+  overflow: auto;
+  max-height: 76vh;
+}
+.menuHeading,
+.menuBottom,
+.domainName,
+.techMenu a,
+.techMeta,
+.salesList a,
+.businessCard a,
+.salesLinks {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.menuHeading,
+.menuBottom {
+  padding: 19px 28px;
+  justify-content: space-between;
+  flex-wrap: wrap;
+}
+.menuHeading {
+  border-bottom: 1px solid #e0ebe8;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+.menuBottom {
+  background: #eff9f5;
+  font-size: 14px;
+}
+.menuGroups {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 26px 12px;
+}
+.menuGroups section {
+  padding: 0 17px;
+  min-width: 0;
+}
+.menuGroups section + section {
+  border-left: 1px solid #dae9e4;
+}
+.domainName {
+  line-height: 1.3;
+  font-weight: 800;
+  color: #006b49;
+  font-size: 14px;
+  margin: 0 0 12px;
+}
+.mast .barline .techMenu a {
+  font-size: 14px;
+  padding: 0;
+  color: #006d48;
+  background: transparent;
+  letter-spacing: 0;
+}
+.mast .barline .menuGroups a {
+  padding: 9px 6px;
+  color: #12374b;
+  justify-content: space-between;
+  border-radius: 7px;
+  font-weight: 650;
+}
+.menuGroups a svg {
+  width: 15px;
+  height: 15px;
+  opacity: 0.4;
+}
+.mast .barline .menuGroups a:is(:hover, :focus-visible) {
+  background: #e7f7f0;
+  color: #00704f;
+}
+.techExplorer {
+  margin: 0 auto;
+}
+.techFilters {
+  display: flex;
+  gap: 9px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.techFilters button {
+  background: transparent;
+  color: inherit;
+  border: 1px solid #c4dcd4;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 30px;
+}
+.techFilters button[aria-pressed="true"],
+.techFilters button:hover {
+  background: #006f4a;
+  color: white;
+  border-color: #006f4a;
+}
+.techResults,
+.salesList {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.techCard,
+.salesList article {
+  padding: 25px;
+  border-radius: 17px;
+  border: 1px solid #d4e6e0;
+  background: linear-gradient(130deg, #0099600b, transparent);
+  color: inherit;
+}
+.techCard:hover,
+.techCard:focus-visible {
+  border-color: #0b9569;
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px #003d4412;
+}
+.techMeta {
+  font-size: 13px;
+  color: #007650;
+}
+.techMeta svg:first-child,
+.salesList article > svg {
+  width: 40px;
+  height: 40px;
+  padding: 9px;
+  border-radius: 12px;
+  background: #dcf6eb;
+  color: #00744c;
+}
+.techMeta svg:last-child {
+  margin-left: auto;
+}
+.techCard h3,
+.salesList h3 {
+  margin: 17px 0 8px;
+  font-size: 23px;
+  letter-spacing: -0.03em;
+  line-height: 1.23;
+}
+.techCard p,
+.salesList p {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.65;
+  margin: 0;
+}
+body[data-slug="technologies"] .inside .wrap {
+  padding-block: 48px;
+}
+body[data-slug="technologies"] .inside h1 {
+  max-width: none;
+  font-size: clamp(32px, 4vw, 60px);
+}
+.businessHero .wrap {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 6%;
+  align-items: center;
+  padding-block: 60px;
+}
+.businessHero h1 {
+  font-size: clamp(37px, 4.7vw, 72px);
+  line-height: 1.08;
+  letter-spacing: -0.05em;
+  margin: 20px 0;
+}
+.businessCard {
+  background: linear-gradient(120deg, #072e44, #005949);
+  border-radius: 20px;
+  padding: clamp(21px, 3vw, 42px);
+  color: white;
+  min-width: 0;
+}
+.businessCard h2,
+.businessCard small,
+.businessCard p,
+.businessCard a {
+  color: white;
+}
+.businessCard h2 {
+  font-size: 29px;
+  margin-top: 12px;
+}
+.businessCard p {
+  font-size: 15px;
+  margin: 12px 0;
+}
+.businessCard a {
+  font-size: 16px;
+  color: #9af5d0;
+  flex-wrap: wrap;
+}
+.salesList {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 25px 0;
+}
+.salesList a {
+  margin-top: 20px;
+}
+.salesArea h2 {
+  font-size: clamp(28px, 3vw, 42px);
+}
+.salesLinks {
+  flex-wrap: wrap;
+}
+.night .mast .barline .techMenu,
+.night .menuBottom {
+  background: #0d3648;
+}
+.night .domainName,
+.night .techMeta,
+.night .mast .barline .techMenu a,
+.night .mast .barline nav > a[aria-current="page"] {
+  color: #99f4d1;
+}
+.night .mast .barline .menuGroups a:hover {
+  background: #17594f;
+}
+@media (max-width: 1120px) {
+  .mast .barline .techMenu {
+    position: static;
+    width: 100%;
+    transform: none;
+    box-shadow: none;
+    max-height: none;
+  }
+  .menuGroups,
+  .techResults {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    row-gap: 20px;
+  }
+  .menuGroups section + section {
+    border: 0;
+  }
+  .mast .barline {
+    min-height: 66px;
+  }
+  .mast .barline nav.shown {
+    max-height: calc(100dvh - 105px);
+  }
+  .mast .barline nav.shown .dropdown {
+    padding: 4px 0;
+  }
+  .mast .barline nav.shown > a {
+    min-height: 48px;
+  }
+}
+@media (max-width: 760px) {
+  .businessHero .wrap,
+  .techResults,
+  .salesList,
+  .menuGroups {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+  .businessHero .wrap {
+    padding-block: 32px;
+  }
+  .mast .wrap {
+    width: 94%;
+  }
+  .mast .barline .btn {
+    padding: 8px;
+    font-size: 12px;
+    gap: 4px;
+  }
+  .mast .barline .btn svg {
+    width: 15px;
+  }
+  .menuHeading,
+  .menuBottom,
+  .menuGroups {
+    padding: 14px;
+  }
+  .menuGroups section {
+    padding: 0;
+  }
+  .techFilters button {
+    font-size: 13px;
+    padding: 8px 12px;
+  }
+  .techCard {
+    padding: 18px;
+  }
+  .utility .wrap {
+    min-height: 33px;
+  }
+  .mast .barline nav.shown {
+    padding: 14px;
+  }
+}
+.businessHero .businessCard,
+.businessHero .businessCard :is(p, h2) {
+  text-align: left;
+}
+.businessHero .businessCard p {
+  margin: 14px 0;
+}
+.businessCard a {
+  word-break: break-word;
+}
+.businessHero .businessCard h2 {
+  margin: 14px 0;
+}
+.businessHero .businessCard {
+  padding: 32px;
+}
+.businessHero .businessCard small {
+  display: none;
+}
+.mast .barline .techMenu[hidden] {
+  display: none !important;
+}
+.businessCard a {
+  min-width: 0;
+  display: block;
+}
+.businessCard a svg {
+  margin-left: 5px;
+}
+.salesList article {
+  display: flex;
+  flex-direction: column;
+}
+.salesList article a {
+  margin-top: auto;
+  padding-top: 20px;
+}
+.businessHero .businessCard h2 {
+  margin-top: 0;
+}
+@media (min-width: 1121px) {
+  .mast .barline .techMenu {
+    max-width: 100%;
+  }
+}
+.mast .barline .dropdown > button {
+  border-radius: 0;
+}
+.mast .barline .techMenu .menuGroups a:focus-visible {
+  outline: 2px solid #00764b;
+}
+@media(max-width:760px){header.mast .barline>.btn{display:inline-flex;font-size:12px;gap:4px;padding:8px}.mast .barline .logo{width:min(34vw,135px)}}
+.mast .barline .utility .wrap {
+  display:flex; align-items:center; width:auto; min-height:0;
+  margin:0; gap:clamp(13px,1.45vw,26px);
+}
+.mast .utility a {
+  display:flex; align-items:center; min-height:40px;
+  white-space:nowrap; color:inherit; padding:0;
+  font-size:clamp(14px,1.05vw,16px);font-weight:750;
+}
+.mast .utility a:hover,.mast .utility a[aria-current="page"]{
+  color:#007749;box-shadow:inset 0 -2px #00985e;
+}
+.night .mast .utility a[aria-current="page"]{color:#85f1cd}
+@media(min-width:1121px){
+ .mast .barline{min-height:84px;width:min(94%,1520px)}
+ .mast .barline .utility{display:flex;align-items:center;gap:clamp(13px,1.45vw,26px)}
+ .mast .utility:before{content:"";width:1px;height:22px;background:#98b7b880}
+ .mast .barline nav{margin-inline:auto}
+}
+@media(min-width:1121px) and (max-width:1240px){
+ .mast .barline nav,.mast .barline .utility,.mast .barline .utility .wrap{gap:11px}
+ .mast .barline :is(nav>a,button,.btn,.utility a){font-size:13px}
+ .mast .barline>.btn{padding:11px}
+}
+@media(max-width:1120px){
+ .mast .barline nav.shown{max-height:calc(100dvh - 78px)}
+ .mast .barline .utility .wrap{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px 0 0;margin-top:9px;border-top:1px solid #a4c7c766}
+ .mast .barline .utility a{background:#ecf8f2;color:#006745;justify-content:center;border-radius:9px;min-height:46px;font-size:14px}
+ .night .mast .barline .utility a{background:#154b49;color:#d9fff1}
+}

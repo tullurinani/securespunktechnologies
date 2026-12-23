@@ -1,0 +1,340 @@
+body[data-slug="careers"]:not(.admin) main {
+  background:
+    radial-gradient(ellipse at 12% 30%, #cff4e6 0, transparent 48%),
+    linear-gradient(110deg, #f7fbfa, #edf6fa);
+  padding: clamp(34px, 5vw, 80px) 0;
+}
+.hire {
+  display: grid;
+  grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+  gap: 5%;
+  align-items: start;
+}
+.hireIntro {
+  padding-top: 36px;
+  min-width: 0;
+}
+.hireIntro h1 {
+  font-size: clamp(44px, 5.1vw, 82px);
+  line-height: 1.07;
+  letter-spacing: -0.055em;
+  margin: 18px 0 24px;
+  color: var(--ink);
+  font-weight: 800;
+}
+.hireIntro p {
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.75;
+  color: #355466;
+  max-width: 43ch;
+}
+.hireIntro .sphere {
+  width: 93%;
+  height: auto;
+  margin: 24px auto 0;
+  max-width: 435px;
+}
+.applyPanel {
+  background: white;
+  box-shadow: 0 18px 70px #04495211;
+  border: 1px solid #d7e7e4;
+  border-radius: 24px;
+  padding: clamp(22px, 3vw, 46px);
+  scroll-margin-top: 100px;
+  min-width: 0;
+  color: #0b3246;
+}
+.applyPanel h2 {
+  font-size: clamp(27px, 2.2vw, 36px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.2;
+  margin: 0 0 26px;
+}
+.applyPanel fieldset,
+.hireFields > * {
+  min-width: 0;
+}
+.applyPanel legend,
+.dropzone input {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.hireFields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+.hireFields .wide,
+.sendJob {
+  grid-column: 1/-1;
+}
+.hireFields label {
+  font-size: 14px;
+  font-weight: 750;
+  display: block;
+  margin-bottom: 7px;
+}
+.hireFields input:not([type="file"], [type="checkbox"]),
+.hireFields textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 12px 14px;
+  background: #fcfefe;
+  color: inherit;
+  border: 1px solid #cddedc;
+  border-radius: 10px;
+  font:
+    500 15px/1.5 "Manrope Variable",
+    sans-serif;
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+.hireFields textarea {
+  min-height: 84px;
+  resize: vertical;
+}
+.hireFields :is(input, textarea)::placeholder {
+  color: #667d87;
+  opacity: 1;
+}
+.hireFields :is(input, textarea):focus,
+.dropzone:focus-within {
+  outline: 2px solid #00855a;
+  outline-offset: 2px;
+}
+.hireFields [aria-invalid="true"] {
+  border-color: #bb3d38 !important;
+}
+.hireError:not(:empty) {
+  display: block;
+  color: #b02e28;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.dropzone {
+  border: 1.5px dashed #82b8ac;
+  padding: 18px 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #f4fbf8;
+  border-radius: 14px;
+  flex-wrap: wrap;
+}
+.dropzone.over,
+.dropzone.attached {
+  background: #e3f7ef;
+  border-color: #00784e;
+}
+.uploadIcon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: #d9f2e9;
+  color: #00784e;
+  border-radius: 12px;
+}
+.uploadIcon svg {
+  width: 24px;
+  height: 24px;
+}
+.fileCopy {
+  flex: 1 1 150px;
+  min-width: 0;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.fileCopy span {
+  display: block;
+  font-size: 12px;
+  color: #466859;
+}
+.dropzone button {
+  padding: 8px 12px;
+  background: transparent;
+  border: 1px solid #86bca9;
+  color: #006842;
+  font-size: 13px;
+}
+.dropzone .removeFile {
+  color: #a83930;
+  border-color: #efc4c1;
+}
+.dropzone button:hover {
+  background: white;
+}
+.hireConsent {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+.hireConsent input {
+  flex: none;
+  appearance: auto;
+  width: 18px;
+  height: 18px;
+  accent-color: #007d48;
+  margin: 2px 0 0;
+}
+.hireConsent label {
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1.65;
+  margin: 0;
+}
+.hireConsent a {
+  text-decoration: underline;
+}
+.sendJob {
+  width: 100%;
+  min-height: 52px;
+}
+.sendJob:disabled {
+  opacity: 0.85;
+  cursor: progress;
+}
+.sendJob:disabled:before {
+  content: "";
+  border: 2px solid white;
+  border-right-color: transparent;
+  border-radius: 50%;
+  width: 16px;
+  height: 16px;
+  animation: hireWait 0.85s linear infinite;
+}
+@keyframes hireWait {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.hireNotice:not(:empty) {
+  border-radius: 10px;
+  margin-top: 18px;
+  padding: 16px;
+  font-size: 14px;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+.hireNotice.failed {
+  background: #fff1eb;
+  color: #922c1d;
+}
+.hireNotice.confirmed {
+  background: #e1f7ee;
+  color: #005738;
+}
+.night body[data-slug="careers"]:not(.admin) main {
+  background: radial-gradient(ellipse at 12% 30%, #104648, #072637);
+}
+.night .applyPanel {
+  background: #103548;
+  border-color: #315362;
+  color: #eefbf7;
+}
+.night .hireIntro h1,
+.night .hireIntro p {
+  color: #eefbf7;
+}
+.night .hireFields input:not([type="file"], [type="checkbox"]),
+.night .hireFields textarea {
+  background: #092b3c;
+  border-color: #416474;
+}
+.night .hireFields :is(input, textarea)::placeholder {
+  color: #adbfca;
+}
+.night .dropzone {
+  background: #16434a;
+}
+.night .dropzone button,
+.night .fileCopy span {
+  color: #ebfff9;
+}
+.night .dropzone button:hover {
+  background: #23565b;
+}
+.night .hireError {
+  color: #ffbfb4;
+}
+.barline nav > a[aria-current="page"] {
+  color: var(--green);
+}
+@media (max-width: 1120px) {
+  .barline nav.shown > a {
+    display: flex;
+    align-items: center;
+    min-height: 48px;
+  }
+}
+@media (max-width: 960px) {
+  .hire {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+    max-width: 740px;
+  }
+  .hireIntro {
+    padding: 0;
+  }
+  .hireIntro p {
+    max-width: 60ch;
+  }
+  .hireIntro .sphere {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  .hireFields {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+  .applyPanel {
+    border-radius: 18px;
+    padding: 22px 16px;
+  }
+  .hire.wrap {
+    width: 92%;
+  }
+  .hireIntro h1 {
+    margin: 12px 0 16px;
+  }
+  .hireIntro p {
+    font-size: 15px;
+  }
+  .dropzone {
+    padding: 14px;
+  }
+  .dropzone .browse {
+    flex: auto;
+  }
+  .hireFields input:not([type="file"], [type="checkbox"]),
+  .hireFields textarea {
+    font-size: 16px;
+  }
+}
+.hireFields label {
+  margin-top: 0;
+  text-transform: none;
+}
+.applyPanel form {
+  margin: 0;
+}
+.hire .hireIntro p {
+  margin-bottom: 0;
+}
+.hireFields .dropzone input[type="file"] {
+  padding: 0;
+  margin: 0;
+  width: 1px;
+  height: 1px;
+}
+.hireFields .sendJob:disabled {
+  pointer-events: none;
+}

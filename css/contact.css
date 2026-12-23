@@ -1,0 +1,120 @@
+.bizStage {
+  --accent: #00784d;
+  --card: #fff;
+  --muted: #486174;
+  --border: #c8dbd9;
+  --input: #fcfefd;
+  position: relative;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 2% 104%, #cff1e5, transparent 50%),
+    linear-gradient(115deg, #f8fcfc, #edf8f5 65%, #e0f4ec);
+}
+.night .bizStage {
+  --accent: #7fe5b6;
+  --card: #0e3342;
+  --muted: #c5d8de;
+  --border: #537281;
+  --input: #092837;
+  background: radial-gradient(ellipse at bottom left,#10483e,transparent 62%), #071f2d;
+}
+.bizStage::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("../assets/images/contact-lines.svg") center bottom / 100% auto no-repeat;
+  pointer-events: none;
+}
+.bizGrid {
+  display: grid;
+  grid-template-columns: minmax(0, .84fr) minmax(0, 1.16fr);
+  gap: clamp(40px, 6vw, 96px);
+  max-width: 1216px;
+  padding-block: clamp(42px, 4.4vw, 78px);
+  align-items: center;
+}
+.bizInfo { scroll-margin-top: 115px; padding-bottom: 34px; }
+.bizInfo h1 { font-size: clamp(42px, 4.55vw, 68px); line-height: 1.06; margin: 20px 0; }
+.bizInfo > p { font-size: clamp(16px, 1.18vw, 18px); line-height: 1.75; margin-bottom: 34px; color: var(--muted); }
+.bizDetail { display: flex; gap: 15px; align-items: center; margin-block: 21px; line-height: 1.5; }
+.bizDetail > div:first-child {
+  flex: none;
+  display: grid; place-items: center;
+  width: 46px; height: 46px;
+  border-radius: 50%;
+  color: var(--accent); background: var(--card);
+  box-shadow: 0 3px 14px #0c5a4a0c;
+  border: 1px solid var(--line);
+}
+.bizDetail b { display: block; color: var(--muted); font-size: 13px; margin-bottom: 2px; }
+.bizDetail :is(a,span) { color: var(--ink); font-size: 16px; font-weight: 750; }
+.bizLinks { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 32px; }
+.bizLinks a { display: inline-flex; align-items: center; gap: 5px; color: var(--accent); font-size: 14px; }
+.bizInfo a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.bizForm {
+  width: 100%; min-width: 0;
+  margin: 0; padding: clamp(26px, 2.8vw, 44px);
+  border-radius: 24px; background: var(--card);
+  box-shadow: 0 18px 56px #073f3910, 0 3px 8px #073f3905;
+  border: 1px solid var(--line);
+}
+.bizForm h2 { margin: 0; font-size: clamp(27px, 2.4vw, 36px); }
+.bizForm > p { font-size: 13px; margin: 8px 0 24px; color: var(--muted); }
+.bizForm fieldset {
+  min-width: 0; display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr)); gap: 17px 18px;
+}
+.bizForm label { min-width: 0; margin: 0; font-size: 14px; text-transform: none; }
+.bizForm .reqMark { color: var(--accent); }
+.bizForm :is(input:not([type=checkbox]),textarea,select) {
+  border-color: var(--border); background: var(--input); color: var(--ink);
+  height: 46px; font-size: 15px; padding: 10px 13px; margin: 6px 0 0;
+  border-radius: 9px; line-height: 1.5;
+}
+.bizForm :is(input,textarea)::placeholder, .bizForm select:has(option[value=""]:checked) { color: var(--muted); opacity: .89; }
+.bizForm textarea { min-height: 105px; }
+.bizForm :is(input,select,textarea):focus { outline: 3px solid #24b07730; border-color: var(--accent); }
+.bizForm :is(input,textarea):user-invalid { border-color: #cb5041; }
+.bizWide, .bizForm button { grid-column: 1 / -1; }
+.bizForm .bizConsent { display: flex; gap: 10px; font-size: 13px; line-height: 1.55; color: var(--muted); font-weight: 550; cursor: pointer; }
+.bizForm input[type=checkbox] { flex: none; width: 17px; height: 17px; margin-top: 2px; accent-color: #00784d; }
+.bizForm .bizTrap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bizForm button {
+  display: flex; align-items: center; justify-content: center; gap: 12px;
+  background: #007749; color: white; border-radius: 10px; min-height: 51px;
+  font-size: 16px; margin-top: 4px;
+}
+.bizForm button:hover { background: #005f3b; }
+.bizForm button:disabled { cursor: wait; opacity: .82; }
+.bizForm button[aria-busy]::before {
+  content: ""; border-radius: 50%; width: 17px; height: 17px;
+  border: 2px solid #fff6; border-top-color: white; animation: bizSpin .8s linear infinite;
+}
+@keyframes bizSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .bizForm button[aria-busy]::before { animation: none; } }
+.bizStatus:not(:empty) { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--accent); }
+.bizStatus[data-state=error] { color: #ae3528; }
+.night .bizStatus[data-state=error] { color: #ffbfaf; }
+.bizExtra:empty { display: none; }
+@media (max-width: 1020px) {
+  .bizGrid { width: 92%; gap: 32px; grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); }
+  .bizDetail :is(a,span) { font-size: 14px; }
+  .bizDetail { gap: 10px; }
+}
+@media (max-width: 880px) {
+  .bizGrid { grid-template-columns: minmax(0,1fr); max-width: 650px; width: 90%; padding-block: 36px; gap: 26px; }
+  .bizInfo { padding-bottom: 0; display: contents; }
+  .bizInfo h1 { margin: -12px 0; font-size: clamp(36px, 8vw, 48px); }
+  .bizInfo > p { margin: 0; }
+  .bizInfo #office, .bizLinks { order: 2; margin: 0; }
+  .bizDetail:first-child { margin-top: 0; }
+  .bizDetail:last-child { margin-bottom: 0; }
+  .bizForm :is(input:not([type=checkbox]),textarea,select) { font-size: 16px; }
+}
+@media (max-width: 550px) {
+  .bizForm { padding: 23px 18px; border-radius: 18px; }
+  .bizForm fieldset { grid-template-columns: minmax(0,1fr); gap: 14px; }
+  .bizForm > p { margin-bottom: 18px; }
+  .bizLinks { gap: 10px 15px; }
+}
+.bizInfo #office { scroll-margin-top: 116px; }

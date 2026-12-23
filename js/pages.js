@@ -210,7 +210,11 @@ function Body({ item }) {
           "request",
         ),
       services.indexOf(item) < 6 &&
-        section("Our technology teams", "Identity platforms", cards(platforms)),
+        section(
+          "Our technology teams",
+          "Identity platforms",
+          platformExplorer(),
+        ),
       cta("All services", "/services", true),
     );
   if (kind === "Technology")
@@ -220,11 +224,7 @@ function Body({ item }) {
         "Platform capabilities",
         f.short,
         frag(
-          p(
-            "Our dedicated " +
-              f.title +
-              " team works on identity security and governance.",
-          ),
+          p(f.domain),
           h(
             "div",
             { className: "choices" },
@@ -327,7 +327,10 @@ function Body({ item }) {
         section(
           "Core technologies",
           "Specialized Expertise in Enterprise Identity Platforms",
-          cards(platforms),
+          frag(
+            cards(platforms.slice(0, 3)),
+            cta("Explore all technologies", "/technologies", true),
+          ),
         ),
         process,
         section(
@@ -381,47 +384,12 @@ function Body({ item }) {
         iam,
       );
     case "technologies":
-      return cards(platforms);
+      return platformExplorer();
     case "industries":
       return h(Industries);
-    case "careers":
-      return h(Careers);
+
     case "insights":
       return h(Insights);
-    case "contact-us":
-      return frag(
-        section(
-          "Our office",
-          brand.legal,
-          frag(
-            p(brand.location),
-            brand.phone &&
-              p(h("a", { href: "tel:" + brand.phone }, brand.phone)),
-            brand.map && p(h("a", { href: brand.map }, "Directions")),
-            brand.businessEmail &&
-              p(
-                h(
-                  "a",
-                  { href: "mailto:" + brand.businessEmail },
-                  brand.businessEmail,
-                ),
-              ),
-            h("a", { href: brand.website }, "Official website ↗"),
-            p(h("a", { href: brand.social }, "LinkedIn ↗")),
-            h("a", { href: "mailto:" + brand.email }, "HR · " + brand.email),
-          ),
-          "office",
-        ),
-        section(
-          "Get in touch",
-          "Business enquiry",
-          h(Enquiry, { topic: params.get("topic") }),
-        ),
-        cta(
-          "Request IAM Professionals",
-          "/services/workforce-solutions#request",
-        ),
-      );
     case "faq":
       return group("FAQ").map((i) => faqItem(i.fields.title, i.fields.body));
     case "sitemap":
@@ -444,6 +412,9 @@ function Body({ item }) {
   }
 }
 function PublicPage({ item }) {
+  if (item.slug === "contact-us") return contactView(item);
+  if (item.slug === "sales") return salesView(item);
+  if (item.slug === "careers") return Careers({ item });
   const directory = item.slug === "core-team";
   const home = item.slug === "home",
     f = item.fields;
@@ -474,7 +445,14 @@ function PublicPage({ item }) {
                   ),
                   h("small", null, "Our people"),
                 )
-              : h("a", { href: "/" }, "Home / " + (f.category || item.kind)),
+              : h(
+                  "a",
+                  { href: "/" },
+                  "Home / " +
+                    (item.slug === "technologies"
+                      ? "Technologies"
+                      : f.category || item.kind),
+                ),
           h("h1", null, f.title),
           directory ? paragraphs(f.body.split(/\n\s*\n/)) : p(f.body),
           home &&
