@@ -1,4 +1,8 @@
 function Careers({ item }) {
+  const cfg=typeof CAREERS_CONFIG==="undefined"?{}:CAREERS_CONFIG;
+  const maxMB=Math.min(5,Math.max(1,Number(cfg.maxMB)||5));
+  const formats=(cfg.formats||"pdf,doc,docx").split(",").filter(x=>["pdf","doc","docx"].includes(x));
+  const formatText=formats.join(" / ").toUpperCase();
   const f = item.fields;
   const shell = h("div", { className: "hire wrap" });
   const intro = h(
@@ -7,7 +11,7 @@ function Careers({ item }) {
     h("small", null, "Your application"),
     h("h2", {className:"careerApplyTitle"}, "Take the next step"),
     p("Tell us about your experience, preferred role and location. Attach your resume to help our recruitment team understand your profile."),
-    h("div",{className:"staffTags"},["PDF / DOC / DOCX","Up to 5 MB"].map(t=>h("span",null,t))),
+    h("div",{className:"staffTags"},[formatText,"Up to "+maxMB+" MB"].map(t=>h("span",null,t))),
   );
   const panel = h("section", { className: "applyPanel", id: "apply" });
   const form = document.createElement("form");
@@ -15,7 +19,7 @@ function Careers({ item }) {
   form.method = "post";
   form.autocomplete = "off";
   form.innerHTML =
-    '<input type="text" name="website" autocomplete="off" tabindex="-1" hidden><fieldset><legend>Application details</legend><div class="hireFields"></div></fieldset><div class="hireNotice" role="status" aria-live="polite" tabindex="-1"></div>';
+    '<input type="text" name="website" aria-label="Leave empty" autocomplete="off" tabindex="-1" hidden><fieldset><legend>Application details</legend><div class="hireFields"></div></fieldset><div class="hireNotice" role="status" aria-live="polite" tabindex="-1"></div>';
   const grid = $(".hireFields", form),
     fieldset = $("fieldset", form),
     status = $(".hireNotice", form);
@@ -175,6 +179,8 @@ function Careers({ item }) {
   }
   consent.onchange = () =>
     error("consent", consent.checked ? "" : "Consent is required to apply.");
+  file.accept=formats.map(x=>"."+x).join(",");
+  $("#file-info",form).textContent=formatText+" · Up to "+maxMB+" MB";
   function select(files) {
     if (busy) return;
     const next = files?.[0];
@@ -185,12 +191,12 @@ function Careers({ item }) {
           ? ""
           : next.name.length > 200
             ? "Use a filename up to 200 characters."
-            : !/\.(pdf|docx?)$/i.test(next.name)
-              ? "Choose a PDF, DOC or DOCX file."
+            : !next.name.includes(".")||!formats.includes(next.name.split(".").pop().toLowerCase())
+              ? "Choose a file in "+formatText+" format."
               : !next.size
                 ? "Choose a non-empty file."
-                : next.size > 5 * 1024 * 1024
-                  ? "The maximum file size is 5 MB."
+                : next.size > maxMB * 1024 * 1024
+                  ? "The maximum file size is "+maxMB+" MB."
                   : "";
     selected = msg ? null : next;
     if (!selected) file.value = "";
@@ -204,7 +210,7 @@ function Careers({ item }) {
       ? selected.size >= 1048576
         ? (selected.size / 1048576).toFixed(2) + " MB"
         : Math.ceil(selected.size / 1024) + " KB"
-      : "PDF, DOC or DOCX · Up to 5 MB";
+      : formatText+" · Up to "+maxMB+" MB";
     remove.hidden = !selected;
     browse.textContent = selected ? "Replace" : "Browse files";
   }
@@ -268,7 +274,7 @@ function Careers({ item }) {
     if (
       !globalThis.crypto?.randomUUID ||
       typeof CAREERS_CONFIG === "undefined" ||
-      !CAREERS_CONFIG.scriptURL
+      cfg.enabled===false||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(cfg.scriptURL)
     ) {
       flight?.close();
       tell(
@@ -288,7 +294,7 @@ function Careers({ item }) {
     flight ??= careerFlight(panel, editor, retry, showApplication);
     flight.begin();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 60000);
+    const timeout = setTimeout(() => controller.abort(), (cfg.timeoutSeconds||60)*1000);
     try {
       const data = {
         applicationId: id,
@@ -701,11 +707,8 @@ function careerFlight(panel, editor, retry, returnToForm, subject="careers") {
     panel.classList.add("showFlight");
     title.focus({preventScroll:true});
     editor.inert = true;
-    const top = panel.getBoundingClientRect().top;
-    const header = document.querySelector("header")?.getBoundingClientRect().bottom || 0;
-    // Leave the page still whenever both the status and the flight are in view.
-    if (top + caption.offsetTop < header || top + stage.offsetTop + stage.clientHeight * .7 > innerHeight)
-      panel.scrollIntoView({block:"start", behavior:reduced.matches ? "instant" : "smooth"});
+    const rect=panel.getBoundingClientRect();
+    if(rect.top<65||rect.bottom>innerHeight)panel.scrollIntoView({block:'center',behavior:'instant'});
     start = performance.now();
     frame(start);
   }
@@ -713,18 +716,20 @@ function careerFlight(panel, editor, retry, returnToForm, subject="careers") {
   function finish(success, id, message) {
     if (routeSignal.aborted || scene.hidden) return;
     ref.textContent = "Reference ID: " + id;
+    const config=business?BUSINESS_CONFIG:CAREERS_CONFIG;
     if (success) {
       receivedAt = performance.now();
       scene.dataset.state = "confirmed";
       caption.textContent = general ? "Message received" : business ? "Enquiry received" : "Application submitted";
       title.textContent = business ? "Thank you for getting in touch!" : "Thank you for applying!";
       detail.textContent = business ? "Our team will review your " + (general ? "message" : "enquiry") + " and contact you using the details you supplied." : "Our recruitment team will review your application and reach out if your profile matches our requirements.";
+      if(config.success)detail.textContent=config.success;
       if (reduced.matches) land(true);
     } else {
       scene.dataset.state = "failed";
       caption.textContent = general ? "Contact message" : business ? "Business enquiry" : "Job application";
       title.textContent = general ? "Message not confirmed" : business ? "Enquiry not confirmed" : "Application not confirmed";
-      detail.textContent = message;
+      detail.textContent = (config.error?config.error+" ":"")+message;
       const button = (label, fn) => h("button", {type:"button", onClick:fn},label);
       actions.append(button("Retry", retry), button(general ? "Review message" : business ? "Review enquiry" : "Review application", close));
       land(false);

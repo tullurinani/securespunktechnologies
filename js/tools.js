@@ -82,7 +82,7 @@ function Extras() {
         .filter(
           (r) =>
             r.visible &&
-            (routes[r.kind] || ["FAQ", "Job", "Team"].includes(r.kind)),
+            (routes[r.kind] || ["FAQ", "Job", "Team","Client"].includes(r.kind)),
         )
         .map((r) => ({
           ...r,
@@ -90,7 +90,7 @@ function Extras() {
             ...r.fields,
             title: r.fields.title || r.fields.name || "",
             body:
-              r.fields.body || r.fields.description || r.fields.biography || "",
+              r.fields.body || r.fields.relationship || r.fields.description || r.fields.biography || "",
           },
         }));
     const words = q
@@ -156,7 +156,7 @@ function Extras() {
             {
               className: "row",
               href:
-                { FAQ: "/faq", Job: "/careers", Team: "/core-team" }[i.kind] ||
+                { Client:"/clients", FAQ: "/faq", Job: "/careers", Team: "/core-team" }[i.kind] ||
                 url(i),
             },
             i.fields.title,
@@ -168,8 +168,9 @@ function Extras() {
     );
     if (words.some(w => ["contact","phone","careers","recruitment","sales","hr"].includes(w))) {
       const jobs = words.some(w=>["careers","hr","recruitment"].includes(w));
-      const email = jobs ? brand.careersEmail : brand.email;
-      results.prepend(h("p",null, jobs ? "Recruitment · " : "General enquiries · ",
+      const sales = words.includes('sales');
+      const email = jobs ? brand.careersEmail : sales ? brand.salesEmail || brand.businessEmail || brand.email : brand.email;
+      results.prepend(h("p",null, jobs ? "Recruitment · " : sales ? "Sales · " : "General enquiries · ",
         h("a",{href:"mailto:"+email},email),
         brand.phone && frag(" · ",h("a",{href:phoneHref(brand.phone)},brand.phone))));
     }

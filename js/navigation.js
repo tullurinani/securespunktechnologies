@@ -1,6 +1,7 @@
 function syncContent() {
   records = state.entries;
-  brand = group("Settings")[0].fields;
+  brand = {...group("Settings")[0].fields};
+  if(!brand.showPhone){delete brand.phone; delete brand.salesPhone}
   labels = group("Labels")[0].fields;
   const rows = group("Sections").map((r) => r.fields);
   for (const area of Object.keys(areas))
@@ -25,12 +26,13 @@ function syncContent() {
   nav = {
     Company: [
       ["About us", "/about", "Our story, values and offices"],
+      ["Our clients","/clients","Explore client relationships"],
       ["Core Team", "/core-team", "Meet the people behind our work"],
       ["Technologies", "/technologies", "Identity and engineering tools"],
       ...(group("CaseStudy").length ? [["Case studies","/about#cases","Explore our project work"]] : []),
       ["Careers", "/careers", "Introduce yourself to our team"],
       ["Let’s Connect", "/sales", "Staffing, training and development"],
-      ["Contact", "/contact-us", "Email, phone and office locations"],
+      ["Contact", "/contact-us", "Email and office location"],
       ["Our journey", "/about#journey"],
       ["Culture", "/about#culture"],
     ],
@@ -48,6 +50,15 @@ function syncContent() {
       ]),
     ],
   };
+  if(Array.isArray(brand.companyMenu)){
+    const options=new Map(nav.Company.map(entry=>[entry[1].split(/[/#]/).pop(),entry]));
+    for(const r of group("Page"))if(!options.has(r.slug))options.set(r.slug,[r.fields.title,url(r)]);
+    nav.Company=[...new Set(brand.companyMenu)].map(key=>options.get(key)).filter(Boolean);
+  }
+  for (const k of Object.keys(nav)) {
+    nav[k]=nav[k].filter(([,u])=>!hiddenRoute(u));
+    if (!nav[k].length || (k!=="Company" && hiddenRoute("/"+k.toLowerCase()))) delete nav[k];
+  }
 }
 function Header() {
   let mobile = false;
@@ -102,7 +113,7 @@ function Header() {
         { href: "/" },
         h("img", {
           className: "logo",
-          src: brand.logo || "/logo.jpg",
+          width:190,height:66,src: brand.logo || "/logo.jpg",
           alt: brand.title,
         }),
       ),
@@ -226,6 +237,7 @@ function Header() {
   );
   header.querySelector("nav").append(utility);
   const tech = header.querySelector("[data-menu=Technologies]");
+  if (!tech) return header;
   if (brand.technologyLayout === "tabs") {
     tech.replaceWith(
       h(
@@ -267,7 +279,7 @@ function letterIcon({size = 18} = {}) {
 }
 function Footer() {
   const links = [
-    ["FAQs", "/faq"], ["Privacy", "/privacy"], ["Recruitment privacy", "/recruitment-privacy"],
+    ["Our clients", "/clients"], ["FAQs", "/faq"], ["Privacy", "/privacy"], ["Recruitment privacy", "/recruitment-privacy"],
     ["Terms", "/terms"], ["Cookies", "/cookies"], ["Accessibility", "/accessibility"], ["Sitemap", "/sitemap"],
   ];
   const copyright = brand.copyright.replaceAll("{year}",new Date().getFullYear())

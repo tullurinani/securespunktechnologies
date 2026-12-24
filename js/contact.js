@@ -121,7 +121,7 @@ function businessForm(mode = "business") {
       return;
     }
     if (get("website").value || typeof BUSINESS_CONFIG === "undefined" ||
-        !/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(BUSINESS_CONFIG.scriptURL) ||
+        BUSINESS_CONFIG.enabled===false||!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(BUSINESS_CONFIG.scriptURL) ||
         !globalThis.crypto?.randomUUID) {
       report("This form is unavailable. Please email our team directly.", "error");
       return;
@@ -129,7 +129,7 @@ function businessForm(mode = "business") {
     const turnstileToken = challenge.token();
     if (!turnstileToken) { flight?.close(); report("Complete security verification before sending.", "error"); return; }
     enquiryId ||= crypto.randomUUID();
-    const data = { enquiryId, turnstileToken, consent: get("consent").checked, website: "" };
+    const data = { formType: general ? "contact" : "business", enquiryId, turnstileToken, consent: get("consent").checked, website: "" };
     for (const key of ["fullName", "company", "email", "phone", "service", "message"])
       data[key] = get(key).value.trim();
 
@@ -141,7 +141,7 @@ function businessForm(mode = "business") {
     flight ??= careerFlight(panel,editor,()=>form.requestSubmit(),()=>status.focus({preventScroll:true}),mode);
     flight.begin();
     const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 45000);
+    const timeout = setTimeout(() => controller.abort(), (BUSINESS_CONFIG.timeoutSeconds||45)*1000);
     try {
       const response = await fetch(BUSINESS_CONFIG.scriptURL, {
         method: "POST", credentials: "omit", redirect: "follow",

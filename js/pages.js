@@ -151,7 +151,7 @@ function Body({ item }) {
       "Developing Talent. Delivering Expertise.",
       delivery(),
     ),
-    iam = section(
+    iam = !stages.length ? frag() : section(
       "Interactive walkthrough",
       stages.length === 11
         ? "Follow an identity through 11 stages"
@@ -420,6 +420,19 @@ function Body({ item }) {
   }
 }
 function PublicPage({ item }) {
+  const page=renderContent({item});
+  const heading=page.querySelector?.("h1");
+  const intro=page.querySelector?.(".refreshHero p,.bizInfo>p,.clientBanner p,.hero p");
+  if(heading&&item.fields.heroHeading&&heading.textContent!==item.fields.heroHeading)heading.textContent=item.fields.heroHeading;
+  if(intro&&item.fields.heroIntroduction)intro.textContent=item.fields.heroIntroduction;
+  if(["services","technologies","corporate-training","workforce-solutions"].includes(item.slug)){
+    const extra=additional(item);
+    if(extra.childNodes.length)return frag(page,h("div",{className:"wrap contentArea"},extra));
+  }
+  return page;
+}
+function renderContent({ item }) {
+  if (item.slug === "clients") return clientsView(item.fields);
   if (item.slug === "contact-us") return refreshedContact(item);
   if (item.slug === "sales") return refreshedSales(item);
   if (item.slug === "services") return serviceLanding(item);
@@ -504,7 +517,6 @@ function additional(item) {
       parts.push(section("Our vision", "Vision", p(brand.vision)));
   }
   for (const [kind, label, title, page, id] of [
-    ["Client", "Relationships", "Clients & partners", "home", "clients"],
     ["Testimonial", "Perspectives", "Testimonials", "home", "testimonials"],
     ["Gallery", "Life at work", "Gallery", "about", "gallery"],
     ["Office", "Locations", "Other offices", "contact-us", "locations"],
@@ -556,7 +568,7 @@ function additional(item) {
   return frag(...parts);
 }
 function sectionList(main) {
-  return [...main.querySelectorAll(".hero,.contentArea > *")].map((node, i) => {
+  return [...main.querySelectorAll(".hero,.contentArea > *,.refreshContent>.refreshSection,.clientWall,.clientTalk,.clientBanner,.bizStage")].map((node, i) => {
     const name = node.matches(".hero")
       ? "Hero"
       : node.matches(".facts")

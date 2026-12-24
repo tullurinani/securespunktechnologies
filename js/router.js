@@ -55,14 +55,27 @@ function route() {
     PublicPage({ item: currentPage }),
   );
   sectionList(main).forEach(({ node, key }) => {
-    if (f.hiddenSections.includes(key)) node.remove();
+    if ((f.hiddenSections||[]).includes(key)) node.remove();
   });
+  if(['industries','insights'].includes(slug)){
+    for(const old of main.querySelectorAll('h3')){
+      const n=document.createElement('h2');n.className='listSubtitle '+old.className;n.append(...old.childNodes);old.replaceWith(n);
+    }
+  }
   const skip = h("a", { className: "jump", href: "#main" }, "Skip to content");
   skip.onclick = (e) => {
     e.preventDefault();
     main.focus();
   };
   root.append(skip, Header(), main, Footer());
+  for(const a of root.querySelectorAll('a[href]')){
+    if(!a.href.startsWith(siteRoot.href))continue;
+    const route='/'+a.href.slice(siteRoot.href.length).split(/[?#]/)[0].replace(/index\.html$/,'').replace(/\/$/,'');
+    if(hiddenRoute(route)) (a.closest('.offerCard')||a).remove();
+  }
+  if(!f.seoTitle)document.title=document.querySelector('meta[property="og:title"]')?.content||document.title;
+  const desc=document.querySelector('meta[property="og:description"]');
+  if(desc&&!f.seoDescription)document.querySelector('meta[name=description]').content=desc.content;
 
   if (!reduced.matches) {
     main.animate([{ opacity: 0.83 }, { opacity: 1 }], {

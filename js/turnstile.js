@@ -17,6 +17,11 @@ function loadSstTurnstile() {
 }
 
 function mountTurnstile(button, action) {
+  const config=action==="careers"?CAREERS_CONFIG:BUSINESS_CONFIG;
+  if(config.enabled===false){
+    button.disabled=true;
+    return {element:h("p",{role:"status"},"Online submissions are closed. Please contact us by email."),token:()=>"",reset(){},setBusy(){}};
+  }
   const slot = h("div",{className:"sstVerification wide bizWide"},
     h("div",{className:"sstVerificationWidget"}),
     h("p",{className:"sstVerificationStatus",role:"status","aria-live":"polite"},"Loading security verification..."));
@@ -37,7 +42,7 @@ function mountTurnstile(button, action) {
       update("", "Open this page on localhost or HTTPS to complete security verification.");
       return;
     }
-    if (typeof TURNSTILE_CONFIG === "undefined" || !TURNSTILE_CONFIG.siteKey) {
+    if (typeof TURNSTILE_CONFIG === "undefined" || !(config.siteKey || TURNSTILE_CONFIG.siteKey)) {
       update("", "Verification is not configured. Please contact our team.");
       return;
     }
@@ -49,7 +54,7 @@ function mountTurnstile(button, action) {
       if (widgetId !== undefined) sdk.remove(widgetId);
       widgetId = undefined;
       widgetId = sdk.render(widget, {
-        sitekey: TURNSTILE_CONFIG.siteKey,
+        sitekey: config.siteKey || TURNSTILE_CONFIG.siteKey,
         action,
         theme: document.documentElement.classList.contains("night") ? "dark" : "light",
         size: widget.clientWidth < 300 ? "compact" : "flexible",

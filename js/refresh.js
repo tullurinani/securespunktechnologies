@@ -6,7 +6,7 @@ function offerIcon(icon) {
   return h("div", {className:"offerIcon", "aria-hidden":"true"}, h(icon,{size:27}));
 }
 function offerCards(items) {
-  return h("div",{className:"offerGrid"},items.map(([icon,title,body,href,label]) =>
+  return h("div",{className:"offerGrid"},items.filter(x=>!hiddenRoute(x[3])).map(([icon,title,body,href,label]) =>
     h("article",{className:"offerCard"},offerIcon(icon),h("h3",null,title),p(body),
       href && h("a",{className:"offerLink",href},label || "Explore service",h(ArrowRight,{size:18})))));
 }
@@ -27,7 +27,7 @@ function staffingVisual() {
         h("div",null,h(icon,{size:25}),h("span",null,label)))),
     h("div",{className:"staffFoot"},h(Workflow,{size:19}),"Skills aligned to your project"));
 }
-function serviceOffers() {
+function fixedOffers() {
   return [
     [Users,"Staff augmentation","Add IAM consultants, developers and support specialists to your existing delivery team.","/services/workforce-solutions","Find the right talent"],
     [ShieldCheck,"Identity security consulting","Define an IAM roadmap, design governance processes and align access controls with business needs.","/services/iam-consulting"],
@@ -36,6 +36,15 @@ function serviceOffers() {
     [Layers,"Corporate training","Build practical platform skills through tailored learning, exercises and team enablement.","/services/corporate-training"],
     [Code,"Application development","Design and deliver custom web, enterprise and integration solutions.","/services/software-development"]
   ];
+}
+function serviceOffers() {
+  const cards=fixedOffers().filter(c=>!hiddenRoute(c[3]));
+  for(const item of services)if(item.custom&&!cards.some(c=>c[3]===url(item)))cards.push([ShieldCheck,item.fields.title,item.fields.body,url(item),'Explore service']);
+  for(const card of cards){
+    const record=services.find(r=>url(r)===card[3]);
+    if(record){card[1]=record.fields.menuTitle||card[1];card[2]=record.fields.menuDescription||card[2]}
+  }
+  return cards;
 }
 function serviceLanding(item) {
   return frag(refreshHero("Expert people. Secure technology.", item.fields.body,
@@ -172,7 +181,7 @@ function refreshedSales(item) {
           h("a",{href:"/contact-us"},"General contact",h(ArrowRight,{size:16})))),
       businessForm("business"))),
     h("div",{className:"wrap refreshContent salesServices"},
-      refreshSection("How can we help?",offerCards(serviceOffers()))));
+      refreshSection("How can we help?",offerCards(serviceOffers())),additional(item)));
 }
 
 function refreshedDetail(item) {
