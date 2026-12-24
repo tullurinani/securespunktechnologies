@@ -1,0 +1,9 @@
+admin/
+js/admin.js
+css/admin.css
+*.json
+.env*
+*.sqlite*
+*.db
+SST-Backups/
+SST-Master/
